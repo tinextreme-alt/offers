@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+﻿<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
 <title>Клиника «Медильер» · фото и видео команды</title>
 <meta property="og:title" content="Клиника «Медильер» · фото и видео команды"><meta property="og:description" content="Интервью с хирургами, портреты врачей и фотокаталоги съёмки"><meta property="og:image" content="img/og.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F57441'/%3E%3Ctext x='16' y='23' font-family='Georgia' font-size='20' fill='%23fff' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
@@ -188,11 +188,12 @@ const VIDEOS = [
    title:'Интервью: Иванов Дмитрий Евгеньевич', text:'Пластика — это навсегда? Хирург о результатах, ожиданиях и взаимопонимании с пациентом.'},
 ];
 const PORTRAITS = ['DSC00955','DSC00975','DSC00982','DSC01000','DSC01009','DSC01019','DSC01044','DSC01078','DSC01106','DSC01124','DSC01138','DSC01140','DSC01181','DSC01206','DSC01213','DSC01264','DSC01291','DSC01386','DSC01404'];
-const PORT_LINKS = {gallery:'', retouch:''};
+const GAL = 'https://da-spb.art/disk/13-11-2026-foto-personala-kliniki-medilier-w2vxs5/';
+const PORT_LINKS = {gallery:GAL, retouch:''};
 const ALBUMS = [
-  {title:'Портреты врачей — ретушь', text:'Финальные портреты всей команды после ретуши, единый фон. Полное разрешение для сайта и печати.', count:'19 портретов', url:'', dl:'', cov:['DSC01078','DSC01019','DSC01404']},
-  {title:'Онлайн-галерея съёмки', text:'Все отобранные кадры дня в одной галерее: листайте, отмечайте понравившиеся, скачивайте.', count:'Галерея', url:'', dl:'', cov:['DSC01213','DSC00975','DSC01124']},
-  {title:'Кадры со съёмки интервью', text:'Портреты и рабочие моменты из кабинета, где записывали интервью с хирургами.', count:'Скоро', url:'', dl:'', cov:['DSC01386','DSC01140','DSC01009']},
+  {title:'Исходники съёмки 30.11.2026', text:'Все кадры второго дня съёмки: портреты врачей, работа в кабинетах, интерьеры клиники. Листайте, отмечайте понравившиеся и скачивайте.', count:'Съёмка 30.11.2026', url:GAL + 'ishodniki-den-2', dl:'', cov:['d2_DSC05309','d2_DSC05220','d2_DSC05430']},
+  {title:'Ретушь', text:'Ретушь будет по кадрам, которые Вы выберете в исходниках. Как только снимки будут готовы, они появятся здесь.', count:'После Вашего выбора', url:'', dl:'', soonText:'Ждём Ваш выбор кадров', cov:['d2_DSC05287','d2_DSC05540','d2_DSC05375']},
+  {title:'Вся съёмка персонала', text:'Общая галерея проекта: исходники первого и второго дня, ретушь портретов 13.11 и кабинеты. Скачать можно папкой или целиком.', count:'Все папки проекта', url:GAL, dl:'', cov:['DSC01078','DSC01019','DSC01404']},
 ];
 /* ===== конец данных ===== */
 
@@ -268,7 +269,7 @@ ALBUMS.forEach(a => {
   el.innerHTML = `<div class="cov">${a.cov.map(c => `<img src="img/${c}_s.jpg" alt="" loading="lazy">`).join('')}</div>
     <div class="ab"><span class="k">${a.count}</span><h3>${a.title}</h3><p>${a.text}</p><div class="acts">${
       a.url || a.dl ? (a.url ? link(a.url, 'btn', I.open, 'Смотреть') : '') + (a.dl ? link(a.dl, 'dl', I.dl, 'Скачать') : '')
-      : `<span class="dl off">Появится в ближайшее время</span>`}</div></div>`;
+      : `<span class="dl off">${a.soonText || 'Появится в ближайшее время'}</span>`}</div></div>`;
   alb.appendChild(el);
 });
 
