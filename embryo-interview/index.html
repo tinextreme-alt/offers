@@ -53,6 +53,21 @@ p{margin:0}
 .topics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
 .topics div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13.5px;line-height:1.45}
 .topics b{display:block;color:var(--fg);font-weight:600;margin-bottom:3px}
+/* пара врачей */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:26px;align-items:center;background:linear-gradient(150deg,#EAF5F4,#F4F8FB);border:1.5px solid var(--ac);border-radius:20px;padding:26px 28px;margin-bottom:14px}
+.duo h3{font:500 26px/1.2 var(--display);margin:8px 0 10px}.duo h3 em{color:var(--ac)}
+.duo p{font-size:14.5px}
+.frame{position:relative;aspect-ratio:16/9;border-radius:14px;background:#12263F;overflow:hidden;box-shadow:0 20px 44px -26px rgba(18,38,63,.7)}
+.frame .sp{position:absolute;bottom:0;width:34%;height:74%;border-radius:48% 48% 10px 10px/38% 38% 10px 10px;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.08))}
+.frame .sp:before{content:"";position:absolute;left:50%;top:-30%;width:46%;aspect-ratio:1;margin-left:-23%;border-radius:50%;background:rgba(255,255,255,.22)}
+.frame .l{left:12%}.frame .r{right:12%}
+.frame .tag{position:absolute;bottom:10px;font:600 10px/1.2 var(--body);letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.92);color:var(--ac-d);padding:5px 8px;border-radius:6px}
+.frame .tl{left:10px}.frame .tr{right:10px;color:var(--blue)}
+.frame .cam{position:absolute;top:10px;left:10px;display:flex;gap:6px}.frame .cam span{font:600 9.5px var(--body);letter-spacing:.08em;color:#fff;background:rgba(255,255,255,.14);padding:4px 7px;border-radius:5px}
+.frame .rec{position:absolute;top:12px;right:12px;width:9px;height:9px;border-radius:50%;background:#E5484D;box-shadow:0 0 0 4px rgba(229,72,77,.25)}
+.duo-pts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:6px}
+.duo-pts div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13.5px;line-height:1.45}
+.duo-pts b{display:block;color:var(--fg);font-weight:600;margin-bottom:3px}
 /* клиники */
 .clin{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .cl{display:flex;flex-direction:column;gap:12px;background:var(--card);border-radius:18px;padding:16px 16px 20px;text-decoration:none;transition:box-shadow .2s}
@@ -146,9 +161,9 @@ p{margin:0}
 .tg-link:hover{color:var(--tg-ac)}
 .tg-note{font-size:.85rem;line-height:1.4;color:var(--muted)}
 .tg-card{background:var(--card);border-radius:14px;padding:18px;margin-top:20px}
-@media(max-width:900px){.kit,.extra,.topics{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.post,.answer{grid-template-columns:1fr}.tiers{grid-template-columns:1fr;gap:20px}.weave{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){.kit,.extra,.topics,.duo-pts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.post,.answer{grid-template-columns:1fr}.tiers{grid-template-columns:1fr;gap:20px}.weave{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:700px){.sheet{padding:0 16px}.hero{grid-template-columns:1fr;gap:22px;padding:28px 16px 30px}.hero>img{order:-1;aspect-ratio:4/3}
-  .why,.clin,.first,.offer,.links,.wide,.studio{grid-template-columns:1fr}.exp{gap:8px}.reel b{font-size:12.5px}.reel span{font-size:11.5px}.reel .pic i{width:42px;height:42px;margin:-21px 0 0 -21px}.reel .pic em{font-size:9px;padding:4px 6px;left:6px;top:6px}.reel.all .pic strong{font-size:17px}.reel.all .pic small{font-size:11px}
+  .duo{padding:20px}.duo h3{font-size:22px}.why,.duo,.clin,.first,.offer,.links,.wide,.studio{grid-template-columns:1fr}.exp{gap:8px}.reel b{font-size:12.5px}.reel span{font-size:11.5px}.reel .pic i{width:42px;height:42px;margin:-21px 0 0 -21px}.reel .pic em{font-size:9px;padding:4px 6px;left:6px;top:6px}.reel.all .pic strong{font-size:17px}.reel.all .pic small{font-size:11px}
   .steps{grid-template-columns:1fr 1fr}.stills{gap:6px}
   h2{font-size:21px}.kitlink{flex-wrap:wrap}.kitlink i{margin-left:0}.offer{padding:20px}.call{flex-direction:column;align-items:flex-start}}
 </style></head><body>
@@ -160,7 +175,7 @@ p{margin:0}
     <a href="https://www.instagram.com/dr.zharova" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#127C80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="#127C80"/></svg>@dr.zharova</a>
   </div>
   <h1>Экспертное интервью в студии: <em>почему не получается зачать</em> и что с этим делать</h1>
-  <p class="lead">Профессиональный разбор мужского и женского факторов бесплодия в формате студийного интервью. Снимаю на несколько камер с профессиональным светом и звуком, монтирую под ключ: полное видео для YouTube и серия рилсов для Ваших соцсетей. Подаём материал так, как его заслуживают врачи Вашего уровня — точно, спокойно и дорого.</p>
+  <p class="lead">Профессиональный разбор мужского и женского факторов бесплодия в формате студийного интервью. Снимаю на несколько камер с профессиональным светом и звуком, монтирую под ключ: полное видео для YouTube и серия рилсов для Ваших соцсетей. Вы — два врача в одной теме и одна семья: в большом горизонтальном формате это раскрывается сильнее всего. Подаём материал так, как его заслуживают врачи Вашего уровня — точно, спокойно и дорого.</p>
   <div class="chips"><span>Sony A7 V · 4K 10-bit</span><span>2–3 камеры</span><span>студийный свет</span><span>студийный звук</span><span>горизонтальное видео + рилсы</span><span>работаю с клиниками</span></div>
   <div class="who"><b>Бровкин Дмитрий</b> · видеограф · Санкт-Петербург · <a href="tel:+79817779911">+7 981 777-99-11</a> · <a href="https://t.me/T1nEx" target="_blank" rel="noopener">Telegram @T1nEx</a></div>
   <a class="down" href="#clinics"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>Проекты для клиник, примеры интервью и шоу-рил — ниже</a>
@@ -178,6 +193,21 @@ p{margin:0}
 
   <div class="gh" id="format"><span class="n">02</span><h2>Почему студийный разбор — лучший формат для Вашей темы</h2></div>
   <p class="gl">Бесплодие — тема, где пациенту важно поверить врачу. Короткие ролики «с телефона» дают охваты, но не доверие. Студийное интервью с разбором ситуаций показывает Вас как экспертов, к которым идут с самым важным.</p>
+  <div class="duo">
+    <div>
+      <span class="k">Ваше главное преимущество</span>
+      <h3>Два врача, одна семья — <em>и одна тема</em></h3>
+      <p>Вы оба медики и оба работаете в репродукции. Это редкость: в одном кадре два эксперта, которые видят проблему с двух сторон — мужской и женской, — и при этом говорят как пара. Так тема раскрывается максимально широко, а зрителю, который сам сейчас проходит этот путь вдвоём, легко узнать в Вас себя.</p>
+    </div>
+    <div class="frame" aria-hidden="true"><div class="cam"><span>CAM A · общий</span><span>CAM B</span><span>CAM C</span></div><i class="rec"></i><div class="sp l"></div><div class="sp r"></div><span class="tag tl">Мужской фактор</span><span class="tag tr">Женский фактор</span></div>
+  </div>
+  <div class="duo-pts">
+    <div><b>Больше доверия</b>Два специалиста подтверждают и дополняют друг друга — это убедительнее монолога одного врача</div>
+    <div><b>Шире тема</b>Каждый случай разбираем целиком: что у него, что у неё и что делать паре вместе</div>
+    <div><b>Живой диалог</b>Вопрос — ответ, дополнения, личный опыт семьи. Смотрят до конца, как подкаст</div>
+    <div><b>Именно горизонталь</b>Двоих в кадре, их диалог и подробный разбор вмещает только большой горизонтальный формат. Рилсы — из него</div>
+  </div>
+  <p class="wnote" style="margin-bottom:14px">Снимаем на 3 камеры: общий план пары и крупный план каждого — монтаж переключается между Вами по ходу разговора, как в профессиональных студийных шоу.</p>
   <div class="why">
     <div class="box dark">
       <span class="k">Что даёт формат</span><h3>Тема раскрывается точно и ёмко</h3>
