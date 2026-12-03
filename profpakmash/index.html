@@ -117,7 +117,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 20px;flex-wrap:
 <main>
 <section id="video"><div class="wrap">
   <div class="sh rv"><div class="num">01</div><div><h2>Ролик <em>и рилс</em></h2><p class="sub">Горизонтальная версия — для сайта, YouTube и презентаций. Вертикальная — для Reels, Shorts и VK Клипов: кадр всё время держится на главном герое.</p></div></div>
-  <div class="howto rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg><div>Нажмите на обложку — ролик запустится прямо здесь. Под каждым — кнопки <b>«Скачать»</b> (высокое качество и стандарт для соцсетей) и поле <b>«Комментарий для правок»</b>: напишите секунду и что поменять, затем отправьте в Telegram или WhatsApp. <b>До 2 правок к каждой версии сделаем.</b></div></div>
+  <div class="howto rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg><div>Нажмите на обложку — ролик запустится прямо здесь. Под ним — кнопка <b>«Скачать видео»</b> (файл в высоком качестве) и поле <b>«Комментарий для правок»</b>: напишите секунду и что поменять, затем отправьте в Telegram или WhatsApp. <b>До 2 правок к каждой версии сделаем.</b></div></div>
   <div class="vids" id="vids"></div>
 </div></section>
 
@@ -153,8 +153,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 20px;flex-wrap:
 // или src — прямая ссылка на mp4. Пусто — плашка «Загружается».
 // dl — высокое качество (Яндекс.Диск), sm — стандарт для соцсетей.
 const VIDEOS = [
-  {n:1, kind:'h', id:'HjduiUyipWI', src:'', dl:'', sm:'', poster:'img/poster_h_v2.jpg', tag:'Горизонталь 16:9', title:'Секретный ингредиент', text:'Полная версия для сайта, YouTube и презентаций.'},
-  {n:2, kind:'v', id:'', src:'', dl:'', sm:'', poster:'img/poster_v_v2.jpg', tag:'Reels · 9:16', title:'Секретный ингредиент — рилс', text:'Вертикальная версия: кадр ведёт за героем.'},
+  {n:1, kind:'h', id:'HjduiUyipWI', src:'', dl:'https://disk.yandex.ru/i/EH49XSrHsj_8bw', sm:'', poster:'img/poster_h_v2.jpg', tag:'Горизонталь 16:9', title:'Секретный ингредиент', text:'Полная версия для сайта, YouTube и презентаций.'},
+  {n:2, kind:'v', id:'', src:'', dl:'', sm:'', poster:'img/poster_v_v2.jpg', tag:'Reels · 9:16', title:'Секретный ингредиент — рилс', text:'Вертикальная версия для Reels, Shorts и VK Клипов: кадр ведёт за героем. Будет готова и загружена в ближайшее время.'},
 ];
 const TEL_WA = '79817779911', TG = 'https://t.me/T1nEx';
 const DL = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>';
@@ -164,9 +164,9 @@ VIDEOS.forEach(v => {
   const el = document.createElement('article'); el.className = `vid ${v.kind} rv`;
   el.innerHTML = `<div class="player${ready ? ' go' : ''}"><img src="${v.poster}" alt="${v.title}" loading="lazy">${ready
       ? '<div class="play"><svg viewBox="0 0 24 24" fill="#06080C"><path d="M6 3l15 9-15 9z"/></svg></div>'
-      : '<div class="state"><i></i>Загружается</div>'}<span class="fmt">${v.kind === 'h' ? '16:9' : '9:16'}</span></div>
+      : '<div class="state"><i></i>Скоро</div>'}<span class="fmt">${v.kind === 'h' ? '16:9' : '9:16'}</span></div>
     <div class="vb"><span class="tag">${v.tag}</span><h3>${v.title}</h3><p>${v.text}</p><div class="acts">${
-      (v.dl ? `<a class="dl" href="${v.dl}" target="_blank" rel="noopener">${DL}Высокое качество</a>` : `<span class="dl off">${DL}Скачать — скоро</span>`)
+      (v.dl ? `<a class="dl" href="${v.dl}" target="_blank" rel="noopener">${DL}Скачать видео</a>` : `<span class="dl off">${DL}Появится в ближайшее время</span>`)
       + (v.sm ? `<a class="dl" href="${v.sm}" target="_blank" rel="noopener">${DL}Стандарт для соцсетей</a>` : '')
       + (v.id ? `<a class="yt" href="https://youtube.com/${v.kind === 'v' ? 'shorts/' + v.id : 'watch?v=' + v.id}" target="_blank" rel="noopener">Открыть на YouTube</a>` : '')}</div></div>`;
   if (ready) {
