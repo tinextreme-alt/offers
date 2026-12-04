@@ -119,7 +119,9 @@ p{margin:0}
 .reel .pic img{width:100%;height:100%;object-fit:cover}
 .reel b{font:600 14px/1.3 var(--body);color:var(--fg)}.reel span{font-size:13px;color:var(--muted);line-height:1.4}
 /* кейсы */
-.cases{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.cases{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}.cases .case{grid-column:span 2}.cases .case.site{grid-column:span 3}
+@media(max-width:960px){.cases .case,.cases .case.site{grid-column:span 3}}
+@media(max-width:700px){.cases .case,.cases .case.site{grid-column:auto}}
 .case{display:flex;flex-direction:column;gap:10px;background:var(--card);border-radius:16px;padding:14px;text-decoration:none;transition:box-shadow .2s}
 .case:hover{box-shadow:0 0 0 1.5px var(--ac)}
 .case .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
@@ -347,7 +349,8 @@ p{margin:0}
   <div class="gh"><span class="n">11</span><h2>Как я показываю работу клиентам</h2></div>
   <p class="gl">Готовые ролики и фото отдаю отдельной страницей в стиле клиента: всё в одном месте, удобно смотреть с телефона, скачивать в высоком качестве и давать правки.</p>
   <div class="cases">
-    <a class="case" href="https://voskhod-krylenko29.website.yandexcloud.net/" target="_blank" rel="noopener"><div class="thumbs"><img src="assets/kv-1.jpg" alt="Гостиная квартиры"><img src="assets/kv-2.jpg" alt="Спальня квартиры"><img src="assets/kv-3.jpg" alt="Кухня квартиры"></div><span class="k">Сайт квартиры</span><b>Квартира «Окна на восход»</b><p>Видео на фоне шапки, интерактивная планировка с фото комнат, галерея ретуши, район на карте.</p><i>Открыть →</i></a>
+    <a class="case site" href="https://voskhod-krylenko29.website.yandexcloud.net/" target="_blank" rel="noopener"><div class="thumbs"><img src="assets/kv-1.jpg" alt="Гостиная квартиры"><img src="assets/kv-2.jpg" alt="Спальня квартиры"><img src="assets/kv-3.jpg" alt="Кухня квартиры"></div><span class="k">Сайт квартиры</span><b>Квартира «Окна на восход»</b><p>Видео на фоне шапки, интерактивная планировка с фото комнат, галерея ретуши, район на карте.</p><i>Открыть →</i></a>
+    <a class="case site" href="https://tinextreme-alt.github.io/offers/novatoria-video/" target="_blank" rel="noopener"><div class="thumbs"><img src="assets/nov-1.jpg" alt="Начальник участка на стройплощадке"><img src="assets/nov-2.jpg" alt="Фасад готового дома ЖК «Новатория»"><img src="assets/nov-3.jpg" alt="Облицовка фасада"></div><span class="k">Сайт для застройщика · видеоотчёты</span><b>ЖК «Новатория»</b><p>Сайт с выпусками отчётов о ходе строительства в стиле комплекса: готовность работ, выпуски по месяцам, скачивание в высоком качестве и для соцсетей, поле для правок к каждому ролику.</p><i>Открыть →</i></a>
     <a class="case" href="https://tinextreme-alt.github.io/offers/medilier-media/" target="_blank" rel="noopener"><div class="thumbs"><img src="assets/mm-1.jpg" alt="Портрет врача клиники"><img src="assets/mm-2.jpg" alt="Портрет врача клиники"><img src="assets/mm-3.jpg" alt="Студийный портрет врача"></div><span class="k">Материалы для клиники</span><b>Клиника «Медильер»</b><p>Интервью хирургов, портреты команды и фото кабинетов — смотреть, скачивать и давать правки.</p><i>Открыть →</i></a>
     <a class="case" href="https://tinextreme-alt.github.io/offers/dr-shapovalov/" target="_blank" rel="noopener"><div class="thumbs"><img src="assets/sh-face.jpg" alt="Хирург перед операцией"><img src="assets/sh-or.jpg" alt="Хирург в операционной"><img src="assets/clinic3.jpg" alt="Врач у стойки клиники"></div><span class="k">Серия рилсов</span><b>Доктор Шаповалов</b><p>Рилсы для пластического хирурга: версии, обложки, скачивание и поле для правок к каждому ролику.</p><i>Открыть →</i></a>
     <a class="case" href="https://tinextreme-alt.github.io/offers/h2o/" target="_blank" rel="noopener"><div class="thumbs"><img src="assets/h2o-1.jpg" alt="Мойка BMW в боксе"><img src="assets/h2o-2.jpg" alt="Лаунж автомойки"><img src="assets/h2o-3.jpg" alt="Чистая Audi выезжает из бокса"></div><span class="k">Лендинг и рилсы</span><b>Автомойка H2O</b><p>Страница в фирменном стиле мойки и рилсы со съёмки с плеером и исходниками.</p><i>Открыть →</i></a>
