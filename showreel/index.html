@@ -177,6 +177,7 @@ h2{font:700 22px/1.2 var(--display);margin:0}
 const REEL = {id:'', text:'Лучшие моменты из проектов за минуту.'};
 const WORKS = [
   {id:'RLDePsT5H7M', poster:'img/wk-vak.jpg', tag:'Реклама · комедия', title:'«Секретный ингредиент» для ПРОФПАКМАШ', about:'Комедийный рекламный ролик профессиональных вакууматоров: герой мучается с бытовым прибором, появляется шеф, хлопок, и на кухне возникает профессиональный вакууматор. Двойник в одном кадре через маски, эффекты появления, монтаж в такт музыке, субтитры, саунд-дизайн и анимированный логотип бренда.', note:'Сценарий, съёмка на две камеры, монтаж, цвет, графика и звук. Есть вертикальная версия для Reels.'},
+  {id:'rt:4c7a5581d78a538cb5d8afebb9e0a0d6', poster:'img/wk-kv.jpg', tag:'Недвижимость · продажа', title:'Квартира «Окна на восход» на продажу', about:'Видео квартиры к торгам: проход от прихожей по всем комнатам, плавные переходы, интро с сайта объекта с нажатием на кнопку, финал из отретушированных фото и QR-код на лендинг квартиры, музыка и саунд-дизайн.', note:'Снял видео и фото, сделал ретушь и сайт квартиры с хостингом в России.'},
   {id:'LqbYK-IIUOw', poster:'img/wk-sava.jpg', tag:'Презентация · архитектура', title:'Презентация архитектурно-дизайнерского агентства Sava', about:'Имиджевый ролик-презентация для архитектурно-дизайнерского агентства Sava.', note:''},
   {id:'Xj5c_ihDr48', poster:'img/wk-mom.jpg', tag:'Интервью · семья', title:'Рома и Вероника: интервью ко Дню матери', about:'Дети отвечают на вопросы о маме и бабушках. Две камеры, ведущая за кадром, интро из закулисья, рисунки мелом и анимации поверх кадра, музыка и звуки. Для семьи сделал отдельную страницу с фото и скачиванием фильма.', note:''},
   {id:'MKzVItGNrjQ', tag:'Обучение · бизнес', title:'Мастер-класс по сервису станции биоочистки «Астра 5»', about:'Обучающий ролик для компании Kaesyambo: как обслуживать станцию биологической очистки шаг за шагом.', note:''},
@@ -202,7 +203,8 @@ const SHORTS = [
 function yt(id,title,v,poster){
   const d=document.createElement('div');d.className='yt'+(v?' v':'');
   d.innerHTML=`<img src="${poster||`https://i.ytimg.com/vi/${id}/${v?'oardefault':'maxresdefault'}.jpg`}" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'" alt="${title||''}" loading="lazy">`;
-  d.onclick=()=>{d.classList.add('on');d.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${title||''}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;};
+  const src=id.startsWith('rt:')?`https://rutube.ru/play/embed/${id.slice(3)}/?autoplay=1`:`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+  d.onclick=()=>{d.classList.add('on');d.innerHTML=`<iframe src="${src}" title="${title||''}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;};
   return d;
 }
 if(REEL.id){document.getElementById('reel-box').hidden=false;document.getElementById('reel').append(yt(REEL.id,'Шоу-рил'));document.getElementById('reel-text').textContent=REEL.text;}
