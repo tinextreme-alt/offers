@@ -136,6 +136,15 @@ p{margin:0}
 .call svg{flex:none}.call b{display:block;font:500 21px/1.3 var(--display);color:var(--fg);margin-bottom:4px}.call p{font-size:14px}
 .call a{color:var(--ac-d);font-weight:600;text-decoration:none}
 .foot{color:var(--muted);font-size:13px;padding:20px 0 44px;border-top:1px solid var(--line);margin-top:44px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}.foot a{color:var(--ac-d);text-decoration:none}.foot b{color:var(--fg)}
+.sub{margin:22px 0 10px}
+.row{display:grid;gap:10px}.row figure{margin:0;position:relative;border-radius:12px;overflow:hidden;background:#000}
+.row img{width:100%;object-fit:cover;transition:transform .6s}.row figure:hover img{transform:scale(1.03)}
+.row figcaption{position:absolute;left:10px;bottom:10px;font:600 10.5px var(--body);letter-spacing:.08em;text-transform:uppercase;background:rgba(13,12,11,.72);backdrop-filter:blur(6px);color:var(--ac-d);padding:5px 8px;border-radius:6px}
+.r3{grid-template-columns:repeat(3,1fr)}.r3 img{aspect-ratio:3/2}
+.r6{grid-template-columns:repeat(6,1fr)}.r6 img{aspect-ratio:4/5}
+.r5{grid-template-columns:repeat(5,1fr)}.r5.por img{aspect-ratio:4/5}.r5.wed img{aspect-ratio:2/3}
+@media(max-width:960px){.r6{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.r3{grid-template-columns:1fr}.r3 figure:nth-child(1){grid-column:auto}.r6{grid-template-columns:repeat(2,1fr);gap:6px}.r5{grid-template-columns:repeat(6,1fr);gap:6px}.r5 figure{grid-column:span 2}.r5 figure:nth-child(4){grid-column:2/span 2}.row figcaption{font-size:9px;left:6px;bottom:6px}}
 /* Telegram */
 .tg{--tg-ac:var(--ac);display:flex;gap:18px;align-items:center}
 .tg-qr{flex:none;width:128px;height:128px;padding:4px;background:#fff;border-radius:14px;display:block}
@@ -218,7 +227,7 @@ p{margin:0}
     <div><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#C9A46A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><b>Спикер</b><p>Мягкий ключевой свет на лицо и отделение от фона: человек выглядит естественно и дорого рядом с коллекцией.</p></div>
   </div>
   <div class="lens">
-    <img src="assets/in-flat-living.jpg" alt="Интерьер, снятый широкоугольным объективом без искажений">
+    <img src="assets/lens-v2.jpg" alt="Интерьер, снятый широкоугольным объективом без искажений">
     <div><span class="k">Широкоугольная оптика</span><b>Пропорции как в жизни</b><p>Для интерьеров использую дорогую широкоугольную оптику, которая не искажает пропорции: стены и двери стоят ровно, мебель у края кадра не «растягивается», светильник сохраняет свою форму. Для деталей — светосильные объективы с мягким размытием фона.</p>
       <ul><li>Вертикали ровные, без завалов</li><li>Предмет не раздут на переднем плане</li><li>Видно объём салона и экспозиции целиком</li></ul></div>
   </div>
@@ -288,17 +297,44 @@ p{margin:0}
   </div>
 
   <div class="gh" id="works"><span class="n">08</span><h2>Предметы и интерьеры</h2></div>
-  <p class="gl">Фото и видео из моих последних проектов: квартира для продажи, частная клиника, премиальная автомойка. Свет, ровные вертикали и чистый цвет — тот же подход, что предлагаю для салона.</p>
-  <div class="gal">
-    <figure><img src="assets/in-clinic-reception.jpg" alt="Ресепшен клиники «Медильер»" loading="lazy"><figcaption>Клиника · интерьер</figcaption></figure>
-    <figure><img src="assets/in-flat-bedroom.jpg" alt="Спальня квартиры «Окна на восход»" loading="lazy"><figcaption>Квартира · интерьер</figcaption></figure>
-    <figure><img src="assets/in-car-chrome.jpg" alt="Хромированная решётка Audi крупно" loading="lazy" style="object-position:50% 70%"><figcaption>Хром · деталь</figcaption></figure>
-    <figure><img src="assets/in-clinic-dental.jpg" alt="Стоматологический кабинет клиники" loading="lazy"><figcaption>Оборудование</figcaption></figure>
-    <figure><img src="assets/in-car-light.jpg" alt="Фара BMW в отражении световых сот" loading="lazy" style="object-position:50% 45%"><figcaption>Блики · металл</figcaption></figure>
+  <p class="gl">Фото и видео из моих последних проектов: квартира к продаже и премиальная автомойка. Свет, ровные вертикали, блики на металле и чистый цвет — тот же подход, что предлагаю для салона.</p>
+  <div class="sub"><span class="k">Квартира «Окна на восход» · фото с ретушью</span></div>
+  <div class="row r3">
+    <figure><img src="assets/kv-bedroom-v2.jpg" alt="Спальня квартиры" loading="lazy"></figure>
+    <figure><img src="assets/kv-living-v2.jpg" alt="Гостиная с круглым столом и бра" loading="lazy"></figure>
+    <figure><img src="assets/kv-kitchen-v2.jpg" alt="Кухня квартиры" loading="lazy"></figure>
+  </div>
+  <div class="sub"><span class="k">Автомойка H2O · интерьеры и машины под струёй</span></div>
+  <div class="row r6">
+    <figure><img src="assets/wash-bmw-spray.jpg" alt="BMW под струёй керхера под световыми сотами" loading="lazy"><figcaption>Под струёй</figcaption></figure>
+    <figure><img src="assets/wash-hood-spray.jpg" alt="Капот BMW в пене под струёй воды" loading="lazy"><figcaption>Металл и вода</figcaption></figure>
+    <figure><img src="assets/wash-master.jpg" alt="Мастер наносит пену из пенника" loading="lazy"><figcaption>Процесс</figcaption></figure>
+    <figure><img src="assets/wash-moss.jpg" alt="Логотип H2O из мха в лаунже" loading="lazy"><figcaption>Лаунж</figcaption></figure>
+    <figure><img src="assets/wash-desk.jpg" alt="Стойка администратора с подсвеченным логотипом" loading="lazy"><figcaption>Подсветка</figcaption></figure>
+    <figure><img src="assets/wash-coffee.jpg" alt="Кофе-зона автомойки" loading="lazy"><figcaption>Интерьер</figcaption></figure>
   </div>
   <a class="wide" href="https://voskhod-krylenko29.website.yandexcloud.net/" target="_blank" rel="noopener"><div class="pic"><video src="assets/kv-loop.mp4" poster="assets/kv-poster.jpg" autoplay muted loop playsinline preload="metadata"></video><em>Видео · интерьер</em></div><div><span class="k">Квартира · видео, фото и сайт</span><b>Квартира «Окна на восход»</b><p>Видео квартиры к продаже: плавные проходы по комнатам, свет и цвет в одном стиле, интро с сайта и QR-концовка. Фото с ретушью и сайт объекта под ключ — фрагмент видео играет слева.</p><i class="go">Открыть сайт с видео →</i></div></a>
 
-  <div class="gh"><span class="n">09</span><h2>Видео со спикером и рилсы</h2></div>
+  <div class="gh" id="foto"><span class="n">09</span><h2>Фото: <em>готовая ретушь</em></h2></div>
+  <p class="gl">Портреты врачей клиники «Медильер» для сайта и свадебная съёмка — финальные кадры после ретуши. Тот же уровень обработки получат фото новинок салона.</p>
+  <div class="sub"><span class="k">Клиника «Медильер» · портреты команды</span></div>
+  <div class="row r5 por">
+    <figure><img src="assets/doc-1.jpg" alt="Портрет хирурга в белом халате" loading="lazy"></figure>
+    <figure><img src="assets/doc-2.jpg" alt="Портрет врача в чёрном жакете" loading="lazy"></figure>
+    <figure><img src="assets/doc-3.jpg" alt="Портрет врача в голубом платье" loading="lazy"></figure>
+    <figure><img src="assets/doc-4.jpg" alt="Портрет врача в очках со скрещёнными руками" loading="lazy"></figure>
+    <figure><img src="assets/doc-5.jpg" alt="Портрет врача в белом халате" loading="lazy"></figure>
+  </div>
+  <div class="sub"><span class="k">Свадебная фотосъёмка</span></div>
+  <div class="row r5 wed">
+    <figure><img src="assets/wed-1.jpg" alt="Свадебный кадр" loading="lazy"></figure>
+    <figure><img src="assets/wed-2.jpg" alt="Свадебный кадр" loading="lazy"></figure>
+    <figure><img src="assets/wed-3.jpg" alt="Свадебный кадр" loading="lazy"></figure>
+    <figure><img src="assets/wed-4.jpg" alt="Свадебный кадр" loading="lazy"></figure>
+    <figure><img src="assets/wed-5.jpg" alt="Свадебный кадр" loading="lazy"></figure>
+  </div>
+
+  <div class="gh"><span class="n">10</span><h2>Видео со спикером и рилсы</h2></div>
   <p class="gl">Эксперт в кадре, субтитры, перебивки, монтаж в ритм музыки. Нажмите на обложку — ролик откроется на YouTube.</p>
   <a class="wide" href="https://www.youtube.com/watch?v=3HLkrqS06_8" target="_blank" rel="noopener"><div class="pic"><img src="assets/yt-3HLkrqS06_8.jpg" alt="Интервью с пластическим хирургом клиники «Медильер»"><em>Спикер</em><i class="pl"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#C9A46A"/></svg></i></div><div><span class="k">Клиника «Медильер» · интервью</span><b>Хирург рассказывает о своей работе</b><p>Спикер в выставленном свете, чистый звук, плашки и ключевые фразы в фирменном стиле клиники, золотое лого-интро. Тот же приём подойдёт для рассказа о бренде: человек говорит — кадры показывают коллекцию.</p></div></a>
   <div class="exp">
@@ -308,7 +344,7 @@ p{margin:0}
     <a class="reel" href="https://www.youtube.com/shorts/RrUpP6Ye97I" target="_blank" rel="noopener"><div class="pic"><img src="assets/reel-audi.jpg" alt="Чистая Audi в проёме бокса"><em>До / после</em><i class="pl"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#C9A46A"/></svg></i></div><b>Audi Q7: мойка по фазам</b><span>Склейки в долю музыки, переходы, саунд-дизайн</span></a>
   </div>
 
-  <div class="gh"><span class="n">10</span><h2>Как я показываю работу клиентам</h2></div>
+  <div class="gh"><span class="n">11</span><h2>Как я показываю работу клиентам</h2></div>
   <p class="gl">Готовые ролики и фото отдаю отдельной страницей в стиле клиента: всё в одном месте, удобно смотреть с телефона, скачивать в высоком качестве и давать правки.</p>
   <div class="cases">
     <a class="case" href="https://voskhod-krylenko29.website.yandexcloud.net/" target="_blank" rel="noopener"><div class="thumbs"><img src="assets/kv-1.jpg" alt="Гостиная квартиры"><img src="assets/kv-2.jpg" alt="Спальня квартиры"><img src="assets/kv-3.jpg" alt="Кухня квартиры"></div><span class="k">Сайт квартиры</span><b>Квартира «Окна на восход»</b><p>Видео на фоне шапки, интерактивная планировка с фото комнат, галерея ретуши, район на карте.</p><i>Открыть →</i></a>
@@ -318,7 +354,7 @@ p{margin:0}
     <a class="case full" href="https://da-spb.art/ivan-i-yuliya" target="_blank" rel="noopener"><div class="thumbs"><img src="assets/wg-1.jpg" alt="Пара в полный рост, шлейф платья полукругом"><img src="assets/wg-2.jpg" alt="Утро невесты"><img src="assets/wg-3.jpg" alt="Жених и невеста вдвоём"><img src="assets/wg-4.jpg" alt="Невесте надевают фату"><img src="assets/wg-5.jpg" alt="Пара на лестнице в полный рост"></div><span class="k">Фотосъёмка · онлайн-галерея</span><b>Свадебная фотосъёмка: галерея для пары</b><p>Все фотографии хранятся в цифровом облаке: их удобно смотреть с телефона, ставить лайки, выбирать кадры на ретушь и скачивать оригиналы в полном качестве. Так же отдам фото новинок салона.</p><i>Открыть галерею →</i></a>
   </div>
 
-  <div class="gh"><span class="n">11</span><h2>Как работаем</h2></div>
+  <div class="gh"><span class="n">12</span><h2>Как работаем</h2></div>
   <div class="steps">
     <div><b>Заранее</b><strong>список новинок</strong>Вы присылаете предметы, сценарии, тексты и музыку — я добавляю идеи хуков и ракурсов</div>
     <div><b>Выезд в салон</b><strong>4–6 новинок</strong>Ставлю свет под каждый предмет, снимаю без суеты в удобное для салона время</div>
@@ -326,7 +362,7 @@ p{margin:0}
     <div><b>Правки</b><strong>до 2 к ролику</strong>Бесплатно; файлы для Telegram, Reels и сайта</div>
   </div>
 
-  <div class="gh" id="links"><span class="n">12</span><h2>Портфолио и техника</h2></div>
+  <div class="gh" id="links"><span class="n">13</span><h2>Портфолио и техника</h2></div>
   <div class="links">
     <a class="kitlink" href="https://tinextreme-alt.github.io/offers/showreel/" target="_blank" rel="noopener"><div><b>Шоу-рил</b><br><span>Реклама, интерьеры, медицина, интервью, события</span></div><i>Смотреть →</i></a>
     <a class="kitlink" href="https://da-spb.art/" target="_blank" rel="noopener"><div><b>Фото-портфолио</b><br><span>Ссылка на моё портфолио</span></div><i>Открыть →</i></a>
