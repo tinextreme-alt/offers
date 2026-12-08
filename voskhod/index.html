@@ -537,7 +537,7 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:13.5px;text-align:center
   <div class="wrap">
     <div class="kicker rv">Планировка</div>
     <h2 class="rv">Каждой комнате — своя дверь</h2>
-    <p class="lead rv">Две изолированные комнаты по разные стороны от кухни, раздельный санузел и прихожая со шкафами.</p>
+    <p class="lead rv">Две изолированные комнаты по разные стороны от кухни, раздельный санузел и прихожая со шкафами и кладовой.</p>
     <div class="plan-grid">
       <div class="plan-card rv">
         <div class="compass">
@@ -589,6 +589,11 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:13.5px;text-align:center
             <text class="rname" x="474" y="196" text-anchor="middle">Гостиная</text>
             <text class="rarea" x="474" y="224" text-anchor="middle">15 м²</text>
           </g>
+          <!-- кладовая (план заказчика + видео C1270): открытая ниша ~0,6 × 1 м в углу гостиной, вход из конца коридора справа от входной двери -->
+          <g class="room" data-r="hall">
+            <rect class="fill" x="372" y="318" width="62" height="38"/>
+            <text class="rsmall" x="403" y="341" text-anchor="middle" style="font-size:9.5px;letter-spacing:.02em">Кладовая</text>
+          </g>
           <!-- стены -->
           <rect class="wall" x="20" y="58" width="560" height="302"/>
           <line class="iwall" x1="197" y1="58" x2="197" y2="360"/>
@@ -597,6 +602,8 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:13.5px;text-align:center
           <line class="iwall" x1="197" y1="287" x2="343" y2="287"/>
           <line class="iwall" x1="293" y1="169" x2="293" y2="287"/>
           <line class="iwall" x1="341" y1="169" x2="341" y2="287"/>
+          <line class="iwall" x1="371" y1="317" x2="435" y2="317"/>
+          <line class="iwall" x1="435" y1="317" x2="435" y2="360"/>
           <!-- окна (сверху — восток) -->
           <line class="win" x1="50" y1="58" x2="166" y2="58"/><line class="win2" x1="50" y1="58" x2="166" y2="58"/>
           <line class="win" x1="236" y1="58" x2="340" y2="58"/><line class="win2" x1="236" y1="58" x2="340" y2="58"/>
@@ -608,9 +615,11 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:13.5px;text-align:center
           <!-- комнаты: внутрь, к стене -->
           <line x1="197" y1="300" x2="197" y2="334" stroke="#FDF6EE" stroke-width="7"/>
           <path class="door" d="M197 300 A34 34 0 0 0 163 334 M197 334 H163"/>
-          <line x1="371" y1="300" x2="371" y2="334" stroke="#FDF6EE" stroke-width="7"/>
-          <path class="door" d="M371 300 A34 34 0 0 1 405 334 M371 334 H405"/>
-          <!-- кухня — проём без двери -->
+          <line x1="371" y1="268" x2="371" y2="302" stroke="#FDF6EE" stroke-width="7"/>
+          <path class="door" d="M371 268 A34 34 0 0 1 405 302 M371 302 H405"/>
+          <!-- кладовая: открытый проём в коридор, без двери -->
+          <line x1="371" y1="322" x2="371" y2="353" stroke="#FDF6EE" stroke-width="7"/>
+         <!-- кухня — проём без двери -->
           <line x1="342" y1="169" x2="370" y2="169" stroke="#FDF6EE" stroke-width="7"/>
           <!-- туалет и ванная: наружу -->
           <line x1="300" y1="287" x2="334" y2="287" stroke="#FDF6EE" stroke-width="7"/>
@@ -622,7 +631,7 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:13.5px;text-align:center
           <path class="door" d="M250 360 A46 46 0 0 0 296 406 M296 360 V406"/>
           <text class="rsmall" x="240" y="392" text-anchor="end" style="fill:#8C6A55">вход</text>
         </svg>
-        <div class="plan-total"><b>45 м²</b> общая площадь · две комнаты по 15 м²</div>
+        <div class="plan-total"><b>45 м²</b> общая площадь · две комнаты по&nbsp;15&nbsp;м² · кладовая 0,4&nbsp;м²</div>
         <div class="plan-hint">Схема иллюстративная, пропорции приблизительные</div>
       </div>
     </div>
@@ -695,6 +704,7 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:13.5px;text-align:center
         <div class="sp"><span>Вторая комната (спальня)</span><b>15 м²</b></div>
         <div class="sp"><span>Кухня</span><b>7,2 м²</b></div>
         <div class="sp"><span>Балкон</span><b>3 м²</b></div>
+        <div class="sp"><span>Кладовая</span><b>0,4 м²</b></div>
         <div class="sp"><span>Санузел</span><b>раздельный</b></div>
       </div>
       <div>
