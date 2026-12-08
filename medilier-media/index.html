@@ -1,4 +1,4 @@
-﻿<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
 <title>Клиника «Медильер» · фото и видео команды</title>
 <meta property="og:title" content="Клиника «Медильер» · фото и видео команды"><meta property="og:description" content="Интервью с хирургами, портреты врачей и фотокаталоги съёмки"><meta property="og:image" content="img/og.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F57441'/%3E%3Ctext x='16' y='23' font-family='Georgia' font-size='20' fill='%23fff' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
@@ -73,13 +73,16 @@ p{margin:0}.gl{color:var(--muted);margin:0 0 24px;font-size:15px;max-width:760px
 .ports a::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:var(--ac);transform:scaleX(0);transform-origin:left;transition:transform .35s}.ports a:hover::after{transform:scaleX(1)}
 .under{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}.under .note{font-size:13px;color:var(--muted);margin-left:auto}
 /* фотокаталоги */
-.albums{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.albums{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .al{display:flex;flex-direction:column;background:var(--card);border-radius:16px;overflow:hidden}
 .al .cov{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:4px;aspect-ratio:4/3;background:#fff}
 .al .cov img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}.al .cov img:first-child{grid-row:1/3}
 .al .ab{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .al .ab p{font-size:14px;flex:1}.al .cnt{font-size:12.5px;color:var(--muted)}
 .al.soon-al .cov{filter:grayscale(.35) opacity(.8)}
+.al .cov{position:relative}.al .cov.zoom img{cursor:zoom-in;transition:filter .2s}.al .cov.zoom img:hover{filter:brightness(1.06)}
+.al .ready{position:absolute;left:12px;top:12px;font:600 10.5px var(--body);letter-spacing:.12em;text-transform:uppercase;background:var(--ac);color:#fff;padding:7px 11px;border-radius:999px;box-shadow:0 4px 14px rgba(245,116,65,.35);pointer-events:none}
+.al .nph{position:absolute;right:10px;bottom:10px;font:600 11.5px var(--body);background:rgba(46,44,42,.72);color:#fff;padding:5px 9px;border-radius:6px;pointer-events:none}
 /* как работаем */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .steps div{border-top:2px solid var(--ac);padding-top:12px;font-size:14.5px}.steps b{display:block;font:500 19px var(--display);color:var(--fg);margin-bottom:6px}
@@ -142,7 +145,7 @@ p{margin:0}.gl{color:var(--muted);margin:0 0 24px;font-size:15px;max-width:760px
   <div class="under" id="portActs"></div>
 
   <div class="gh" id="albums"><span class="n">03</span><h2>Фото<em>каталоги</em></h2></div>
-  <p class="gl">Онлайн-галереи и папки с файлами: можно листать, выбирать понравившиеся кадры и скачивать целиком.</p>
+  <p class="gl">Онлайн-галереи и папки с файлами: можно листать, выбирать понравившиеся кадры и скачивать целиком. <b style="color:var(--ac-d);font-weight:600">Часть кабинетов уже отретуширована</b> — нажмите на превью, чтобы посмотреть крупно.</p>
   <div class="albums" id="alb"></div>
 
   <div class="gh" id="how"><span class="n">04</span><h2>Как дать <em>правки</em></h2></div>
@@ -193,8 +196,9 @@ const GAL = 'https://da-spb.art/disk/13-11-2026-foto-personala-kliniki-medilier-
 const PORT_LINKS = {gallery:GAL, retouch:''};
 const ALBUMS = [
   {title:'Исходники съёмки 30.11.2026', text:'Все кадры второго дня съёмки: портреты врачей, работа в кабинетах, интерьеры клиники. Листайте, отмечайте понравившиеся и скачивайте.', count:'Съёмка 30.11.2026', url:GAL + 'ishodniki-den-2', dl:'', cov:['d2_DSC05309','d2_DSC05220','d2_DSC05430']},
-  {title:'Ретушь', text:'Ретушь будет по кадрам, которые Вы выберете в исходниках. Как только снимки будут готовы, они появятся здесь.', count:'После Вашего выбора', url:'', dl:'', soonText:'Ждём Ваш выбор кадров', cov:['d2_DSC05287','d2_DSC05540','d2_DSC05375']},
-  {title:'Вся съёмка персонала', text:'Общая галерея проекта: исходники первого и второго дня, ретушь портретов 13.11 и кабинеты. Скачать можно папкой или целиком.', count:'Все папки проекта', url:GAL, dl:'', cov:['DSC01078','DSC01019','DSC01404']},
+  {title:'Ретушь кабинетов', text:'Часть кабинетов уже отретуширована: ресепшен, холл, коридор, стоматология, УЗИ и процедурные — чистые линии, ровный свет, без лишних деталей в кадре. Остальные кабинеты из Вашего отбора — в работе, появятся в этой же папке.', count:'Готово 8 кадров · остальные в работе', badge:'Уже готово', url:GAL + 'kabinety-retush', dl:'', cov:['kr_DSC05633','kr_DSC05201','kr_DSC05237'], gal:['kr_DSC05633','kr_DSC05653','kr_DSC05251','kr_DSC05201','kr_DSC05240','kr_DSC05237','kr_DSC05151','kr_DSC05146']},
+  {title:'Ретушь портретов', text:'Портреты и работа врачей по Вашему отбору — сейчас в ретуши. Как только снимки будут готовы, они появятся здесь.', count:'По Вашему отбору', url:'', dl:'', soonText:'В работе — появится здесь', cov:['d2_DSC05287','d2_DSC05540','d2_DSC05375']},
+  {title:'Вся съёмка персонала', text:'Общая галерея проекта: исходники первого и второго дня, ретушь портретов 13.11, кабинеты и их ретушь. Скачать можно папкой или целиком.', count:'Все папки проекта', url:GAL, dl:'', cov:['DSC01078','DSC01019','DSC01404']},
 ];
 /* ===== конец данных ===== */
 
@@ -267,10 +271,11 @@ document.getElementById('portActs').innerHTML =
 const alb = document.getElementById('alb');
 ALBUMS.forEach(a => {
   const el = document.createElement('article'); el.className = 'al rv' + (a.url || a.dl ? '' : ' soon-al');
-  el.innerHTML = `<div class="cov">${a.cov.map(c => `<img src="img/${c}_s.jpg" alt="" loading="lazy">`).join('')}</div>
+  el.innerHTML = `<div class="cov${a.gal ? ' zoom' : ''}">${a.cov.map(c => `<img src="img/${c}_s.jpg" alt="" loading="lazy">`).join('')}${a.badge ? `<span class="ready">${a.badge}</span>` : ''}${a.gal ? `<span class="nph">${a.gal.length} фото</span>` : ''}</div>
     <div class="ab"><span class="k">${a.count}</span><h3>${a.title}</h3><p>${a.text}</p><div class="acts">${
       a.url || a.dl ? (a.url ? link(a.url, 'btn', I.open, 'Смотреть') : '') + (a.dl ? link(a.dl, 'dl', I.dl, 'Скачать') : '')
       : `<span class="dl off">${a.soonText || 'Появится в ближайшее время'}</span>`}</div></div>`;
+  if (a.gal) el.querySelectorAll('.cov img').forEach((im, i) => im.onclick = () => show(a.gal, Math.max(0, a.gal.indexOf(a.cov[i]))));
   alb.appendChild(el);
 });
 
