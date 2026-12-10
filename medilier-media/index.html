@@ -215,6 +215,8 @@ const link = (url, cls, ico, txt, off) => url
   ? `<a class="${cls}" href="${url}" target="_blank" rel="noopener">${ico}${txt}</a>`
   : `<span class="${cls} off" title="Ссылка появится, когда файл будет загружен">${ico}${off}</span>`;
 
+const preview = name => `img/${name}_s.jpg${name === 'reel_DSC05453' ? '?v=b8a559f3' : ''}`;
+
 // Шапка: цифры
 document.getElementById('stats').innerHTML =
   `<div><b>${VIDEOS.filter(v => !v.kind).length}</b><span>интервью с хирургами</span></div><div><b>${PORTRAITS.length}</b><span>портретов врачей</span></div><div><b>${ALBUMS.length}</b><span>фотокаталога</span></div>`;
@@ -224,7 +226,7 @@ const vids = document.getElementById('vids');
 VIDEOS.forEach(v => {
   const el = document.createElement('article'); el.className = 'vid rv';
   const ready = !!v.id;
-  el.innerHTML = `<div class="player"><div class="poster"><div class="ph"><img src="img/${v.photo}_s.jpg" alt="${v.sur} ${v.nm}" loading="lazy"></div>
+  el.innerHTML = `<div class="player"><div class="poster"><div class="ph"><img src="${preview(v.photo)}" alt="${v.sur} ${v.nm}" loading="lazy"></div>
       <div class="t"><small>${v.role}</small><b>${v.sur}</b><i>${v.nm}</i><hr><span>Клиника «Медильер» · Санкт-Петербург</span></div></div>
       ${ready ? `<div class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 3l15 9-15 9z"/></svg></div>${v.dur ? `<span class="dur">${v.dur}</span>` : ''}` : `<div class="soon">В производстве</div>`}</div>
     <div class="vb"><span class="k">Ролик ${v.n} · ${v.kind || 'интервью'}</span><h3>${v.title}</h3>${v.text ? `<p>${v.text}</p>` : ''}
@@ -272,7 +274,7 @@ document.getElementById('portActs').innerHTML =
 const alb = document.getElementById('alb');
 ALBUMS.forEach(a => {
   const el = document.createElement('article'); el.className = 'al rv' + (a.url || a.dl ? '' : ' soon-al');
-  el.innerHTML = `<div class="cov${a.gal ? ' zoom' : ''}">${a.cov.map(c => `<img src="img/${c}_s.jpg" alt="" loading="lazy">`).join('')}${a.badge ? `<span class="ready">${a.badge}</span>` : ''}${a.gal ? `<span class="nph">${a.gal.length} фото</span>` : ''}</div>
+  el.innerHTML = `<div class="cov${a.gal ? ' zoom' : ''}">${a.cov.map(c => `<img src="${preview(c)}" alt="" loading="lazy">`).join('')}${a.badge ? `<span class="ready">${a.badge}</span>` : ''}${a.gal ? `<span class="nph">${a.gal.length} фото</span>` : ''}</div>
     <div class="ab"><span class="k">${a.count}</span><h3>${a.title}</h3><p>${a.text}</p><div class="acts">${
       a.url || a.dl ? (a.url ? link(a.url, 'btn', I.open, 'Смотреть') : '') + (a.dl ? link(a.dl, 'dl', I.dl, 'Скачать') : '')
       : `<span class="dl off">${a.soonText || 'Появится в ближайшее время'}</span>`}</div></div>`;
