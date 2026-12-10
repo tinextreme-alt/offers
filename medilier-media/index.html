@@ -38,6 +38,8 @@ p{margin:0}.gl{color:var(--muted);margin:0 0 24px;font-size:15px;max-width:760px
 .vids{display:grid;grid-template-columns:1fr;gap:26px}
 .vid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);background:var(--card);border-radius:18px;overflow:hidden}
 .player{position:relative;aspect-ratio:16/9;cursor:pointer;background:var(--bg2);overflow:hidden}
+.player.shorts-playing{display:grid;place-items:center;aspect-ratio:auto;background:#000;cursor:default}
+.player.shorts-playing iframe{position:static;width:min(100%,360px);height:auto;aspect-ratio:9/16}
 .player iframe,.player video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
 .poster{position:absolute;inset:0;display:grid;grid-template-columns:42% 1fr;align-items:center;gap:6%;padding:0 7% 0 8%;background:linear-gradient(90deg,#F7F5F3 0%,#F3EFEB 100%)}
 .poster::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--ac)}
@@ -231,7 +233,7 @@ VIDEOS.forEach(v => {
       ${ready ? `<div class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 3l15 9-15 9z"/></svg></div>${v.dur ? `<span class="dur">${v.dur}</span>` : ''}` : `<div class="soon">В производстве</div>`}</div>
     <div class="vb"><span class="k">Ролик ${v.n} · ${v.kind || 'интервью'}</span><h3>${v.title}</h3>${v.text ? `<p>${v.text}</p>` : ''}
       ${v.chips.length ? `<div class="chips">${v.chips.map(c => `<span>${c}</span>`).join('')}</div>` : ''}
-      <div class="acts">${ready || v.dl ? (v.kind && !v.dl ? '' : link(v.dl, 'btn', I.dl, v.kind ? 'Скачать MOV' : 'Высокое качество', 'Высокое качество — скоро')) + (v.sm ? link(v.sm, 'dl', I.dl, 'Стандарт для соцсетей') : '') + (v.id ? link('https://youtu.be/' + v.id, 'dl', I.yt, 'YouTube') : '')
+      <div class="acts">${ready || v.dl ? (v.kind && !v.dl ? '' : link(v.dl, 'btn', I.dl, v.kind ? 'Скачать MOV' : 'Высокое качество', 'Высокое качество — скоро')) + (v.sm ? link(v.sm, 'dl', I.dl, 'Стандарт для соцсетей') : '') + (v.id ? link((v.kind ? 'https://www.youtube.com/shorts/' : 'https://youtu.be/') + v.id, 'dl', I.yt, 'YouTube') : '')
         : `<span class="dl off">Появится в ближайшее время</span>`}</div></div>`;
   if (ready) {
     const key = 'med-fb-' + v.n, cm = document.createElement('div'); cm.className = 'cm';
@@ -252,6 +254,7 @@ VIDEOS.forEach(v => {
     });
     el.querySelector('.vb').appendChild(cm);
     el.querySelector('.player').addEventListener('click', function () {
+      if (v.kind) this.classList.add('shorts-playing');
       this.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${v.title}"></iframe>`;
     }, {once: true});
   } else el.querySelector('.player').style.cursor = 'default';
