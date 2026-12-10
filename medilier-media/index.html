@@ -190,7 +190,7 @@ const VIDEOS = [
    title:'Интервью: Маковская Анна Юрьевна', text:'Страхи и мифы пациентов — блефаропластика, импланты, восстановление — и спокойные ответы хирурга.'},
   {n:3, id:'HijTSyBpK0M', dl:YD + 'Иванов — монтаж v4 (под ваши каты).mov', sm:YD + 'Иванов — монтаж v4 версия для соцсетей.mov', dur:'2:59', photo:'DSC01206', sur:'Иванов', nm:'Дмитрий Евгеньевич', role:'Пластический хирург', chips:['Лицо','Молочные железы','Контуры тела'],
    title:'Интервью: Иванов Дмитрий Евгеньевич', text:'Пластика — это навсегда? Хирург о результатах, ожиданиях и взаимопонимании с пациентом.'},
-  {n:4, id:'TOv9IKGYDqk', dl:YD + '%D0%9C%D0%B5%D0%B4%D0%B8%D0%BB%D1%8C%D0%B5%D1%80%20%E2%80%94%20%D1%80%D0%B8%D0%BB%D0%B7%20v19.mov', kind:'рилс', title:'Рилс клиники «Медильер»', poster:'https://i.ytimg.com/vi/TOv9IKGYDqk/hqdefault.jpg', chips:[]},
+  {n:4, id:'TOv9IKGYDqk', dl:YD + '%D0%9C%D0%B5%D0%B4%D0%B8%D0%BB%D1%8C%D0%B5%D1%80%20%E2%80%94%20%D1%80%D0%B8%D0%BB%D0%B7%20v19.mov', kind:'рилс', title:'Рилс клиники «Медильер»', photo:'reel_DSC05453', sur:'Медильер', nm:'Стоматология', role:'04 · Рилс клиники', chips:[]},
 ];
 const PORTRAITS = ['DSC00955','DSC00975','DSC00982','DSC01000','DSC01009','DSC01019','DSC01044','DSC01078','DSC01106','DSC01124','DSC01138','DSC01140','DSC01181','DSC01206','DSC01213','DSC01264','DSC01291','DSC01386','DSC01404'];
 const GAL = 'https://da-spb.art/disk/13-11-2026-foto-personala-kliniki-medilier-w2vxs5/';
@@ -224,8 +224,8 @@ const vids = document.getElementById('vids');
 VIDEOS.forEach(v => {
   const el = document.createElement('article'); el.className = 'vid rv';
   const ready = !!v.id;
-  el.innerHTML = `<div class="player">${v.poster ? `<img src="${v.poster}" alt="${v.title}" loading="lazy" style="width:100%;height:100%;object-fit:cover">` : `<div class="poster"><div class="ph"><img src="img/${v.photo}_s.jpg" alt="${v.sur} ${v.nm}" loading="lazy"></div>
-      <div class="t"><small>${v.role}</small><b>${v.sur}</b><i>${v.nm}</i><hr><span>Клиника «Медильер» · Санкт-Петербург</span></div></div>`}
+  el.innerHTML = `<div class="player"><div class="poster"><div class="ph"><img src="img/${v.photo}_s.jpg" alt="${v.sur} ${v.nm}" loading="lazy"></div>
+      <div class="t"><small>${v.role}</small><b>${v.sur}</b><i>${v.nm}</i><hr><span>Клиника «Медильер» · Санкт-Петербург</span></div></div>
       ${ready ? `<div class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 3l15 9-15 9z"/></svg></div>${v.dur ? `<span class="dur">${v.dur}</span>` : ''}` : `<div class="soon">В производстве</div>`}</div>
     <div class="vb"><span class="k">Ролик ${v.n} · ${v.kind || 'интервью'}</span><h3>${v.title}</h3>${v.text ? `<p>${v.text}</p>` : ''}
       ${v.chips.length ? `<div class="chips">${v.chips.map(c => `<span>${c}</span>`).join('')}</div>` : ''}
