@@ -1,0 +1,207 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Съёмка шоу на две камеры · Дмитрий Бровкин</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Inter:wght@400;500;600&display=swap"><style>
+/* Съёмка шоу: «тёмный зал» — графит, тёплый луч прожектора #F2A53A, холодный контровой #6FB7FF */
+:root{--bg:#0A0B0F;--bg2:#101219;--card:#151821;--card2:#1B1F2A;--line:#262B38;--fg:#F4F1EA;--text:#C4C7D0;--muted:#8A90A0;--ac:#F2A53A;--ac-d:#FFC36B;--ac-soft:rgba(242,165,58,.09);--cold:#6FB7FF;--display:'Unbounded',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.6 var(--body)}a{color:inherit}
+img{max-width:100%;display:block}
+.sheet{max-width:1080px;margin:0 auto;padding:0 28px}
+/* шапка — луч прожектора */
+.top{position:relative;overflow:hidden;border-bottom:1px solid var(--line);
+  background:radial-gradient(ellipse 55% 75% at 30% -10%,rgba(242,165,58,.22),transparent 70%),radial-gradient(ellipse 40% 60% at 95% 110%,rgba(111,183,255,.13),transparent 70%),var(--bg)}
+.top:before{content:"";position:absolute;left:12%;top:-40%;width:38%;height:160%;background:linear-gradient(180deg,rgba(255,214,150,.16),rgba(255,214,150,0) 70%);transform:rotate(18deg);filter:blur(28px);pointer-events:none}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center;max-width:1080px;margin:0 auto;padding:56px 28px 48px}
+.hero>img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;box-shadow:0 30px 80px -30px rgba(242,165,58,.35),0 0 0 1px rgba(255,255,255,.06)}
+.kick{font:500 11.5px var(--body);letter-spacing:.22em;color:var(--ac);text-transform:uppercase;margin-bottom:18px}
+h1{font:500 clamp(28px,3.7vw,42px)/1.15 var(--display);color:var(--fg);margin:0 0 20px;letter-spacing:-.01em;text-wrap:balance}
+h1 em{font-style:normal;color:var(--ac);text-shadow:0 0 34px rgba(242,165,58,.45)}
+h2{font:500 22px/1.25 var(--display);color:var(--fg);margin:0;text-wrap:balance}
+h3{font:600 16px/1.35 var(--body);color:var(--fg);margin:0}
+p{margin:0}
+.lead{max-width:560px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.chips span{font-size:12.5px;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--text)}
+.who{margin-top:24px;font-size:14px}.who b{color:var(--fg);font-weight:600}.who a{color:var(--ac-d);text-decoration:none;white-space:nowrap}
+.down{display:inline-flex;gap:8px;align-items:center;margin-top:14px;font:500 13.5px var(--body);color:var(--ac-d);text-decoration:none}
+.gh{display:flex;gap:14px;align-items:baseline;margin:60px 0 8px;padding-top:18px;border-top:1px solid var(--line)}
+.gh .n{font:500 12px var(--body);color:var(--ac);letter-spacing:.14em}
+.gl{color:var(--muted);margin:0 0 20px;font-size:14.5px;max-width:800px}
+.k{font:600 10.5px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--ac)}
+.k.c{color:var(--cold)}
+/* короткий ответ */
+.answer{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.answer a{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 20px 18px;text-decoration:none;transition:border-color .2s}
+.answer a:hover{border-color:var(--ac)}
+.answer strong{font:500 26px/1.15 var(--display);color:var(--fg);font-variant-numeric:tabular-nums}
+.answer b{font:600 14.5px/1.35 var(--body);color:var(--fg)}.answer p{font-size:13.5px;line-height:1.45}
+.answer a.hit{background:linear-gradient(160deg,rgba(242,165,58,.16),rgba(242,165,58,.04));border-color:var(--ac)}
+.answer a.hit strong{color:var(--ac-d)}
+/* идея */
+.lines{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.line{position:relative;background:var(--card);border-radius:18px;padding:24px 24px 22px;overflow:hidden;display:flex;flex-direction:column;gap:12px}
+.line:before{content:"";position:absolute;right:-60px;top:-80px;width:220px;height:220px;border-radius:50%;filter:blur(40px);opacity:.35}
+.line.warm:before{background:var(--ac)}.line.cold:before{background:var(--cold)}
+.line h3{font:500 18px/1.3 var(--display);position:relative}
+.line ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:7px;font-size:14px;position:relative}
+.weave{margin-top:14px;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;font:600 11px/1.3 var(--body);letter-spacing:.04em;text-transform:uppercase;text-align:center}
+.weave span{padding:12px 6px;border-radius:10px}
+.weave .w{background:rgba(242,165,58,.14);color:var(--ac-d)}.weave .c{background:rgba(111,183,255,.13);color:var(--cold)}.weave .b{background:rgba(255,255,255,.05);color:var(--text)}
+.wnote{font-size:13px;color:var(--muted);margin-top:8px}
+/* как снимаем */
+.kit{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kit div{min-width:0;background:var(--card);border-radius:14px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px;hyphens:auto;overflow-wrap:break-word}
+.kit svg{margin-bottom:4px}.kit b{font:600 14.5px/1.3 var(--body);color:var(--fg)}.kit p{font-size:13px;color:var(--muted);line-height:1.45}
+.inline-link{display:flex;gap:12px;align-items:center;margin-top:12px;font-size:14px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.inline-link a{color:var(--ac-d);font-weight:600;text-decoration:none;white-space:nowrap}
+/* тарифы */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tier{position:relative;background:var(--card);border-radius:18px;padding:24px 22px 22px;display:flex;flex-direction:column;gap:6px;border:1.5px solid var(--line)}
+.tier.hit{background:linear-gradient(170deg,#241C12,#151821 60%);border-color:var(--ac);box-shadow:0 20px 60px -28px rgba(242,165,58,.6)}
+.tier .badge{position:absolute;top:-12px;left:20px;font:600 10.5px var(--body);letter-spacing:.12em;text-transform:uppercase;background:var(--ac);color:#1A1206;padding:5px 9px;border-radius:6px}
+.tier .name{font:600 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--fg)}
+.tier .tp{font:500 30px/1.15 var(--display);color:var(--fg);margin-top:6px;font-variant-numeric:tabular-nums}
+.tier.hit .tp{color:var(--ac-d)}
+.tier .old{font-size:13.5px;color:var(--muted);text-decoration:line-through}
+.tier .sub{font-size:13.5px;color:var(--text)}
+.tier ul{margin:10px 0 0;padding-left:1.05em;display:flex;flex-direction:column;gap:6px;font-size:13.5px;line-height:1.4}
+/* расчёт */
+.offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:30px;background:var(--ac-soft);border:1.5px solid var(--ac);border-radius:20px;padding:28px;align-items:start;margin-top:16px}
+.offer .left{display:flex;flex-direction:column;gap:12px}
+.offer .left ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.reels5{display:flex;gap:6px;margin-top:4px}.reels5 i{flex:1;aspect-ratio:9/16;border-radius:7px;background:linear-gradient(180deg,rgba(242,165,58,.35),rgba(111,183,255,.18));border:1px solid rgba(255,255,255,.08)}
+.calc{display:flex;flex-direction:column;font-size:14.5px}
+.calc div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px dashed rgba(242,165,58,.3)}
+.calc div span:last-child{font-weight:600;color:var(--fg);white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.calc div.hd{font:600 10.5px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ac);border-bottom:2px solid var(--ac);padding-top:0}
+.calc div.hd span:last-child{font:inherit;color:inherit}
+.calc div.tot{border-bottom:none;padding-top:16px}
+.calc div.tot span:first-child{font:500 17px var(--display);color:var(--fg)}
+.calc div.tot span:last-child{font:500 26px var(--display);color:var(--ac-d)}
+.calc i{font-style:normal;color:var(--muted);font-size:13px;display:block}
+.note{font-size:13px;color:var(--muted)}
+.extra{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.extra div{background:var(--card);border-radius:12px;padding:14px 16px}.extra b{display:block;font:500 17px/1.25 var(--display);color:var(--fg);margin-bottom:4px}.extra p{font-size:13px;color:var(--muted);line-height:1.4}
+/* свет */
+.light{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px}
+.big{background:linear-gradient(160deg,rgba(242,165,58,.14),rgba(242,165,58,.02) 70%);border:1.5px solid var(--ac);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.big strong{font:500 34px/1.1 var(--display);color:var(--ac-d)}
+.big ul,.pack ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:7px;font-size:14px}
+.pack{background:var(--card);border-radius:18px;padding:22px 24px;display:flex;flex-direction:column;gap:12px}
+.pack h3{font:500 18px/1.3 var(--display)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+/* монтаж */
+.post{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.post div{background:var(--card);border-radius:14px;padding:18px 20px;border-top:2px solid var(--ac)}
+.post div:nth-child(even){border-top-color:var(--cold)}
+.post b{display:block;font:600 14.5px/1.3 var(--body);color:var(--fg);margin-bottom:4px}.post p{font-size:13.5px;line-height:1.45}
+/* этапы */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.steps div{border-top:2px solid var(--ac);padding-top:10px;font-size:14px}.steps b{display:block;font:600 12px var(--body);letter-spacing:.06em;color:var(--ac);margin-bottom:4px;text-transform:uppercase}
+.steps strong{display:block;font:500 19px/1.2 var(--display);color:var(--fg);margin-bottom:4px}
+/* работы */
+.wide{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--card);border-radius:18px;padding:14px;margin-top:14px;text-decoration:none;transition:box-shadow .2s}
+.wide:hover{box-shadow:0 0 0 1.5px var(--ac)}
+.wide .pic{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}.wide .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.wide b{font:600 17px/1.3 var(--body);color:var(--fg);display:block;margin:6px 0}.wide p{font-size:13.5px;color:var(--muted);line-height:1.5}
+.pic i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(10,11,15,.72);backdrop-filter:blur(6px);box-shadow:0 0 0 1.5px var(--ac);display:grid;place-items:center;transition:transform .2s}
+.pic em{position:absolute;left:10px;top:10px;font:600 10.5px var(--body);font-style:normal;letter-spacing:.1em;text-transform:uppercase;background:rgba(10,11,15,.75);color:var(--ac-d);padding:5px 8px;border-radius:6px}
+.wide:hover .pic i,.reel:hover .pic i{transform:scale(1.08)}
+.stills{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.stills img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
+.exp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start;margin-top:14px}
+.reel{display:flex;flex-direction:column;gap:8px;text-decoration:none}
+.reel .pic{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000}
+.reel .pic img{width:100%;height:100%;object-fit:cover}
+.reel b{font:600 14px/1.3 var(--body);color:var(--fg)}.reel span{font-size:13px;color:var(--muted);line-height:1.4}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.case{display:flex;flex-direction:column;gap:10px;background:var(--card);border-radius:14px;padding:14px;text-decoration:none;transition:box-shadow .2s}
+.case:hover{box-shadow:0 0 0 1.5px var(--ac)}
+.case .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.case .thumbs img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px}
+.case b{font:600 15px/1.3 var(--body);color:var(--fg)}.case p{font-size:13px;color:var(--muted);line-height:1.45}
+.case i{font:600 13px var(--body);font-style:normal;color:var(--ac-d);margin-top:auto}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kitlink{display:flex;align-items:center;gap:16px;background:var(--card);border-left:3px solid var(--ac);border-radius:12px;padding:16px 20px;text-decoration:none}
+.kitlink b{font:600 15px var(--body);color:var(--fg)}.kitlink span{color:var(--muted);font-size:13.5px}.kitlink i{margin-left:auto;font:600 13.5px var(--body);font-style:normal;background:var(--ac);color:#1A1206;padding:10px 16px;border-radius:8px;white-space:nowrap;transition:filter .2s}.kitlink:hover i{filter:brightness(1.1)}
+.call{display:flex;gap:18px;align-items:center;background:var(--ac-soft);border:1.5px solid var(--ac);border-radius:16px;padding:20px 24px;margin-top:44px}
+.call svg{flex:none}.call b{display:block;font:500 18px/1.3 var(--display);color:var(--fg);margin-bottom:4px}.call p{font-size:14px}
+.call a{color:var(--ac-d);font-weight:600;text-decoration:none}
+.foot{color:var(--muted);font-size:13px;padding:20px 0 44px;border-top:1px solid var(--line);margin-top:44px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}.foot a{color:var(--ac-d);text-decoration:none}.foot b{color:var(--fg)}
+/* Telegram */
+.tg{--tg-ac:var(--ac);display:flex;gap:18px;align-items:center}
+.tg-qr{flex:none;width:128px;height:128px;padding:4px;background:#fff;border-radius:14px;display:block}
+.tg-qr svg{display:block;width:100%;height:100%}
+.tg-txt{display:flex;flex-direction:column;gap:6px;min-width:0}
+.tg-cap{font:600 .72rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--tg-ac)}
+.tg-link{font:500 1.2rem/1.2 var(--display);color:var(--fg);text-decoration:none}
+.tg-link:hover{color:var(--tg-ac)}
+.tg-note{font-size:.85rem;line-height:1.4;color:var(--muted)}
+.tg-card{background:var(--card);border-radius:14px;padding:18px;margin-top:20px}
+@media(max-width:900px){.kit,.extra{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.post,.cases,.answer{grid-template-columns:1fr}.tiers{grid-template-columns:1fr;gap:20px}.weave{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.sheet{padding:0 16px}.hero{grid-template-columns:1fr;gap:22px;padding:28px 16px 30px}.hero>img{order:-1;aspect-ratio:4/3}
+  .lines,.two,.light,.offer,.links,.wide{grid-template-columns:1fr}.exp{gap:8px}.reel b{font-size:12.5px}.reel span{font-size:11.5px}.reel .pic i{width:42px;height:42px;margin:-21px 0 0 -21px}.reel .pic em{font-size:9px;padding:4px 6px;left:6px;top:6px}
+  .steps{grid-template-columns:1fr 1fr}.stills{gap:6px}
+  h2{font-size:19px}.kitlink{flex-wrap:wrap}.kitlink i{margin-left:0}.offer{padding:20px}.call{flex-direction:column;align-items:flex-start}}
+</style></head><body>
+
+<div class="top">
+<header class="hero">
+  <div class="in">
+    <div class="kick">Коммерческое предложение · Санкт-Петербург</div>
+    <h1>Съёмка шоу <em>на две камеры</em></h1>
+    <p class="lead">Два часа съёмки в большом зале ресторана в центре Санкт-Петербурга. В кадре 3–4 участника. Съёмка и монтаж под ключ — <strong>19&nbsp;000&nbsp;₽</strong>.</p>
+    <div class="chips"><span>2 камеры</span><span>2 часа</span><span>3–4 участника</span></div>
+    <div class="who"><b>Бровкин Дмитрий</b> · видеограф · <a href="tel:+79817779911">+7 981 777-99-11</a> · <a href="https://t.me/T1nEx">Telegram @T1nEx</a></div>
+    <a class="down" href="#works">↓ Примеры работ и шоурил</a>
+  </div>
+  <img src="../light-interview/assets/author.jpg" alt="Видеограф Дмитрий Бровкин с камерой">
+</header>
+</div>
+
+<main class="sheet">
+  <div class="gh" id="price"><h2>Стоимость</h2></div>
+  <div class="tiers">
+    <div class="tier"><span class="k">Отдельно</span><span class="name">Съёмка</span><span class="tp">13&nbsp;000&nbsp;₽</span><span class="sub">Два часа · две камеры</span><ul><li>Общий план всех участников</li><li>Второй ракурс для крупных планов и реакций</li><li>Запись звука на площадке</li></ul></div>
+    <div class="tier"><span class="k">Отдельно</span><span class="name">Монтаж</span><span class="tp">10&nbsp;000&nbsp;₽</span><ul><li>Синхронизация двух камер и звука</li><li>Смена ракурсов по ходу шоу</li><li>Цветокоррекция и обработка звука</li></ul></div>
+    <div class="tier hit"><span class="k">Съёмка + монтаж</span><span class="name">Шоу под ключ</span><span class="tp">19&nbsp;000&nbsp;₽</span><span class="old">23 000 ₽ по отдельности</span><ul><li>Два часа съёмки на две камеры</li><li>Готовое видео</li><li>Скидка за пакет — 4 000 ₽</li></ul></div>
+  </div>
+
+  <div class="gh"><h2>Свет и звук в ресторане</h2></div>
+  <div class="lines">
+    <div class="line warm"><h3>Свет</h3><p>По фото или видео зала определим, где поставить камеры и какой свет нужен, чтобы лица всех участников были хорошо видны.</p></div>
+    <div class="line cold"><h3>Звук</h3><p>Уточним, какие микрофоны есть в ресторане и можно ли взять сигнал с пульта. Подберём схему записи для 3–4 участников.</p></div>
+  </div>
+  <div class="gh" id="works"><h2>Примеры интервью</h2></div>
+  <p class="gl">Студийные интервью и интервью на площадке. Нажмите на обложку — ролик откроется на YouTube.</p>
+  <a class="wide" href="https://www.youtube.com/watch?v=ifr2-iQ0owY" target="_blank" rel="noopener"><div class="pic"><img loading="lazy" src="../light-interview/assets/yt-ifr2-iQ0owY.jpg" alt="Студийное интервью: Сергей Минаев и Александр Соколовский"><em>Студия</em><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#F2A53A"/></svg></i></div><div><span class="k">Студийное интервью · несколько камер</span><b>Сергей Минаев у Александра Соколовского</b><p>Тёмная студия, свет по лицам, несколько камер сведены воедино. Моя роль — оператор.</p></div></a>
+  <a class="wide" href="https://www.youtube.com/watch?v=Xj5c_ihDr48" target="_blank" rel="noopener"><div class="pic"><img loading="lazy" src="../light-interview/assets/kids-main.jpg" alt="Детское интервью в студии: двое детей в кадре"><em>Студия · под ключ</em><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#F2A53A"/></svg></i></div><div><span class="k">Интервью в студии · две камеры</span><b>Детское интервью ко Дню матери</b><p>Студийный свет: тёплый ключевой на лица и холодная подсветка фона, две камеры (фронт и сбоку), радиопетлички. Под ключ: монтаж ответов с воздухом, рисунки мелом в такт словам, зумы, музыка по сценам, интро «за кадром» и аутро с фото. Дети 8 и 3 лет держатся в кадре естественно — с героем, который волнуется перед камерой, работаю так же бережно.</p></div></a>
+  <div class="stills"><img loading="lazy" src="../light-interview/assets/kids-chalk2.jpg" alt="Детское интервью: рисунки мелом в такт ответу"><img loading="lazy" src="../light-interview/assets/kids-side.jpg" alt="Детское интервью: второй ракурс сбоку"><img loading="lazy" src="../light-interview/assets/kids-tractor2.jpg" alt="Детское интервью: анимированный рисунок трактора"></div>
+  <a class="wide" href="https://www.youtube.com/watch?v=Soh77u_aA8M" target="_blank" rel="noopener"><div class="pic"><img loading="lazy" src="../light-interview/assets/lkc-iv2.jpg" alt="Интервью на Low Kick Championship"><em>Площадка</em><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#F2A53A"/></svg></i></div><div><span class="k">Интервью на событии</span><b>Low Kick Championship: интервью с бойцами</b><p>Ведущая и спортсмены на площадке соревнований: живой свет зала, перебивки, кинематографичный цвет.</p></div></a>
+  <a class="wide" href="https://www.youtube.com/watch?v=xjLZg2eoKOU" target="_blank" rel="noopener"><div class="pic"><img loading="lazy" src="../light-interview/assets/yt-xjLZg2eoKOU.jpg" alt="Ход строительства ЖК Новатория"><em>Корпоративный</em><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#F2A53A"/></svg></i></div><div><span class="k">Рассказ героя + кадры объекта</span><b>Ход строительства ЖК «Новатория»</b><p>Графика в фирменном стиле, серия выпусков для застройщика.</p></div></a>
+
+  <div class="gh"><h2>Примеры коротких роликов</h2></div>
+  <div class="exp">
+    <a class="reel" href="https://www.youtube.com/shorts/VlgynYsPtS0" target="_blank" rel="noopener"><div class="pic"><img loading="lazy" src="../light-interview/assets/sh-face.jpg" alt="Пластический хирург рассказывает о предстоящей операции"><em>Эксперт</em><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#F2A53A"/></svg></i></div><b>Эксперт о своей работе</b><span>Говорящая голова, субтитры, перебивки</span></a>
+    <a class="reel" href="https://www.youtube.com/shorts/DeftgE3lcsY" target="_blank" rel="noopener"><div class="pic"><img loading="lazy" src="../light-interview/assets/sh-or.jpg" alt="Хирург в оптике во время операции"><em>Работа</em><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#F2A53A"/></svg></i></div><b>Профессия в деле</b><span>Склейки в такт музыке, замедления</span></a>
+    <a class="reel" href="https://www.youtube.com/shorts/MD7Vqr4xX14" target="_blank" rel="noopener"><div class="pic"><img loading="lazy" src="../light-interview/assets/sh-avito.jpg" alt="Героини рекламного рилса для Авито"><em>Реклама</em><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#F2A53A"/></svg></i></div><b>Рекламный рилс для Авито</b><span>Диалог, переходы и саунд-дизайн</span></a>
+  </div>
+
+  <div class="gh"><h2>Как я показываю работу клиентам</h2></div>
+  <p class="gl">Готовые и черновые версии отдаю отдельной страницей: все ролики в одном месте, удобно смотреть с телефона, скачивать и оставлять правки.</p>
+  <div class="cases">
+    <a class="case" href="https://tinextreme-alt.github.io/offers/roma-veronika/" target="_blank" rel="noopener"><div class="thumbs"><img loading="lazy" src="../light-interview/assets/kids-two.jpg" alt="Кадр детского интервью" style="object-position:38% 50%"><img loading="lazy" src="../light-interview/assets/kids-main.jpg" alt="Кадр детского интервью" style="object-position:40% 50%"><img loading="lazy" src="../light-interview/assets/kids-chalk2.jpg" alt="Кадр детского интервью" style="object-position:70% 50%"></div><span class="k">Интервью</span><b>Страница для семьи</b><p>Детское интервью: просмотр, скачивание и фото — в праздничном оформлении.</p><i>Открыть →</i></a>
+    <a class="case" href="https://tinextreme-alt.github.io/offers/dr-shapovalov/" target="_blank" rel="noopener"><div class="thumbs"><img loading="lazy" src="../light-interview/assets/sh-face.jpg" alt="Хирург перед операцией"><img loading="lazy" src="../light-interview/assets/sh-or.jpg" alt="Хирург в операционной"><img loading="lazy" src="../light-interview/assets/clinic3.jpg" alt="Врач у стойки клиники"></div><span class="k">Серия рилсов</span><b>Рилсы для пластического хирурга</b><p>Рабочие версии, обложки и поле для правок к каждому ролику.</p><i>Открыть →</i></a>
+    <a class="case" href="https://tinextreme-alt.github.io/offers/novatoria-video/" target="_blank" rel="noopener"><div class="thumbs"><img loading="lazy" src="../light-interview/assets/yt-xjLZg2eoKOU.jpg" alt="Видеоотчёт" style="object-position:20% 50%"><img loading="lazy" src="../light-interview/assets/yt-xjLZg2eoKOU.jpg" alt="Видеоотчёт" style="object-position:55% 50%"><img loading="lazy" src="../light-interview/assets/yt-xjLZg2eoKOU.jpg" alt="Видеоотчёт" style="object-position:90% 50%"></div><span class="k">Для застройщика</span><b>Видеоотчёты ЖК «Новатория»</b><p>Выпуски по месяцам, высокое качество и версия для соцсетей.</p><i>Открыть →</i></a>
+  </div>
+
+  <div class="gh" id="links"><h2>Шоурил и оборудование</h2></div>
+  <div class="links">
+    <a class="kitlink" href="https://tinextreme-alt.github.io/offers/showreel/" target="_blank" rel="noopener"><div><b>Портфолио · шоурил</b><br><span>Интервью, реклама, бизнес, медицина, спорт</span></div><i>Смотреть →</i></a>
+    <a class="kitlink" href="https://tinextreme-alt.github.io/offers/gear/" target="_blank" rel="noopener"><div><b>Оборудование</b><br><span>Полный перечень техники с фото</span></div><i>Открыть →</i></a>
+  </div>
+
+  <div class="call">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#F2A53A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+    <div><b>Обсудим дату съёмки</b><p>Пришлите дату шоу и название ресторана. Если есть фото или видео зала, приложите их — по ним подберу свет и звук. <a href="tel:+79817779911">+7 981 777-99-11</a> · <a href="https://wa.me/79817779911" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://t.me/T1nEx" target="_blank" rel="noopener">Telegram @T1nEx</a> · <a href="https://vk.ru/t1nex" target="_blank" rel="noopener">ВКонтакте</a></p></div>
+  </div>
+
+<div class="tg tg-card"><a class="tg-qr" href="https://t.me/T1nEx" target="_blank" rel="noopener" aria-label="Открыть Telegram @T1nEx"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" role="img" aria-label="QR-код Telegram @T1nEx"><rect width="33" height="33" fill="#fff"/><g fill="#111"><circle cx="11.5" cy="2.5" r="0.43"/><circle cx="13.5" cy="2.5" r="0.43"/><circle cx="14.5" cy="2.5" r="0.43"/><circle cx="15.5" cy="2.5" r="0.43"/><circle cx="17.5" cy="2.5" r="0.43"/><circle cx="18.5" cy="2.5" r="0.43"/><circle cx="19.5" cy="2.5" r="0.43"/><circle cx="21.5" cy="2.5" r="0.43"/><circle cx="22.5" cy="2.5" r="0.43"/><circle cx="10.5" cy="3.5" r="0.43"/><circle cx="16.5" cy="3.5" r="0.43"/><circle cx="17.5" cy="3.5" r="0.43"/><circle cx="21.5" cy="3.5" r="0.43"/><circle cx="11.5" cy="4.5" r="0.43"/><circle cx="12.5" cy="4.5" r="0.43"/><circle cx="16.5" cy="4.5" r="0.43"/><circle cx="17.5" cy="4.5" r="0.43"/><circle cx="19.5" cy="4.5" r="0.43"/><circle cx="20.5" cy="4.5" r="0.43"/><circle cx="12.5" cy="5.5" r="0.43"/><circle cx="13.5" cy="5.5" r="0.43"/><circle cx="15.5" cy="5.5" r="0.43"/><circle cx="18.5" cy="5.5" r="0.43"/><circle cx="20.5" cy="5.5" r="0.43"/><circle cx="12.5" cy="6.5" r="0.43"/><circle cx="15.5" cy="6.5" r="0.43"/><circle cx="18.5" cy="6.5" r="0.43"/><circle cx="19.5" cy="6.5" r="0.43"/><circle cx="20.5" cy="6.5" r="0.43"/><circle cx="10.5" cy="7.5" r="0.43"/><circle cx="11.5" cy="7.5" r="0.43"/><circle cx="16.5" cy="7.5" r="0.43"/><circle cx="18.5" cy="7.5" r="0.43"/><circle cx="19.5" cy="7.5" r="0.43"/><circle cx="21.5" cy="7.5" r="0.43"/><circle cx="22.5" cy="7.5" r="0.43"/><circle cx="10.5" cy="8.5" r="0.43"/><circle cx="12.5" cy="8.5" r="0.43"/><circle cx="14.5" cy="8.5" r="0.43"/><circle cx="16.5" cy="8.5" r="0.43"/><circle cx="18.5" cy="8.5" r="0.43"/><circle cx="20.5" cy="8.5" r="0.43"/><circle cx="22.5" cy="8.5" r="0.43"/><circle cx="10.5" cy="9.5" r="0.43"/><circle cx="11.5" cy="9.5" r="0.43"/><circle cx="12.5" cy="9.5" r="0.43"/><circle cx="14.5" cy="9.5" r="0.43"/><circle cx="15.5" cy="9.5" r="0.43"/><circle cx="16.5" cy="9.5" r="0.43"/><circle cx="17.5" cy="9.5" r="0.43"/><circle cx="18.5" cy="9.5" r="0.43"/><circle cx="21.5" cy="9.5" r="0.43"/><circle cx="22.5" cy="9.5" r="0.43"/><circle cx="6.5" cy="10.5" r="0.43"/><circle cx="7.5" cy="10.5" r="0.43"/><circle cx="8.5" cy="10.5" r="0.43"/><circle cx="9.5" cy="10.5" r="0.43"/><circle cx="12.5" cy="10.5" r="0.43"/><circle cx="13.5" cy="10.5" r="0.43"/><circle cx="17.5" cy="10.5" r="0.43"/><circle cx="18.5" cy="10.5" r="0.43"/><circle cx="22.5" cy="10.5" r="0.43"/><circle cx="24.5" cy="10.5" r="0.43"/><circle cx="25.5" cy="10.5" r="0.43"/><circle cx="29.5" cy="10.5" r="0.43"/><circle cx="3.5" cy="11.5" r="0.43"/><circle cx="6.5" cy="11.5" r="0.43"/><circle cx="9.5" cy="11.5" r="0.43"/><circle cx="11.5" cy="11.5" r="0.43"/><circle cx="13.5" cy="11.5" r="0.43"/><circle cx="14.5" cy="11.5" r="0.43"/><circle cx="16.5" cy="11.5" r="0.43"/><circle cx="17.5" cy="11.5" r="0.43"/><circle cx="20.5" cy="11.5" r="0.43"/><circle cx="21.5" cy="11.5" r="0.43"/><circle cx="26.5" cy="11.5" r="0.43"/><circle cx="28.5" cy="11.5" r="0.43"/><circle cx="29.5" cy="11.5" r="0.43"/><circle cx="30.5" cy="11.5" r="0.43"/><circle cx="3.5" cy="12.5" r="0.43"/><circle cx="5.5" cy="12.5" r="0.43"/><circle cx="6.5" cy="12.5" r="0.43"/><circle cx="8.5" cy="12.5" r="0.43"/><circle cx="12.5" cy="12.5" r="0.43"/><circle cx="14.5" cy="12.5" r="0.43"/><circle cx="18.5" cy="12.5" r="0.43"/><circle cx="19.5" cy="12.5" r="0.43"/><circle cx="21.5" cy="12.5" r="0.43"/><circle cx="23.5" cy="12.5" r="0.43"/><circle cx="25.5" cy="12.5" r="0.43"/><circle cx="30.5" cy="12.5" r="0.43"/><circle cx="2.5" cy="13.5" r="0.43"/><circle cx="3.5" cy="13.5" r="0.43"/><circle cx="6.5" cy="13.5" r="0.43"/><circle cx="7.5" cy="13.5" r="0.43"/><circle cx="12.5" cy="13.5" r="0.43"/><circle cx="19.5" cy="13.5" r="0.43"/><circle cx="21.5" cy="13.5" r="0.43"/><circle cx="22.5" cy="13.5" r="0.43"/><circle cx="23.5" cy="13.5" r="0.43"/><circle cx="25.5" cy="13.5" r="0.43"/><circle cx="26.5" cy="13.5" r="0.43"/><circle cx="29.5" cy="13.5" r="0.43"/><circle cx="30.5" cy="13.5" r="0.43"/><circle cx="4.5" cy="14.5" r="0.43"/><circle cx="5.5" cy="14.5" r="0.43"/><circle cx="7.5" cy="14.5" r="0.43"/><circle cx="8.5" cy="14.5" r="0.43"/><circle cx="9.5" cy="14.5" r="0.43"/><circle cx="11.5" cy="14.5" r="0.43"/><circle cx="20.5" cy="14.5" r="0.43"/><circle cx="22.5" cy="14.5" r="0.43"/><circle cx="25.5" cy="14.5" r="0.43"/><circle cx="30.5" cy="14.5" r="0.43"/><circle cx="2.5" cy="15.5" r="0.43"/><circle cx="3.5" cy="15.5" r="0.43"/><circle cx="4.5" cy="15.5" r="0.43"/><circle cx="10.5" cy="15.5" r="0.43"/><circle cx="11.5" cy="15.5" r="0.43"/><circle cx="22.5" cy="15.5" r="0.43"/><circle cx="24.5" cy="15.5" r="0.43"/><circle cx="26.5" cy="15.5" r="0.43"/><circle cx="28.5" cy="15.5" r="0.43"/><circle cx="29.5" cy="15.5" r="0.43"/><circle cx="3.5" cy="16.5" r="0.43"/><circle cx="4.5" cy="16.5" r="0.43"/><circle cx="6.5" cy="16.5" r="0.43"/><circle cx="7.5" cy="16.5" r="0.43"/><circle cx="8.5" cy="16.5" r="0.43"/><circle cx="10.5" cy="16.5" r="0.43"/><circle cx="11.5" cy="16.5" r="0.43"/><circle cx="23.5" cy="16.5" r="0.43"/><circle cx="24.5" cy="16.5" r="0.43"/><circle cx="26.5" cy="16.5" r="0.43"/><circle cx="30.5" cy="16.5" r="0.43"/><circle cx="2.5" cy="17.5" r="0.43"/><circle cx="4.5" cy="17.5" r="0.43"/><circle cx="7.5" cy="17.5" r="0.43"/><circle cx="9.5" cy="17.5" r="0.43"/><circle cx="10.5" cy="17.5" r="0.43"/><circle cx="22.5" cy="17.5" r="0.43"/><circle cx="23.5" cy="17.5" r="0.43"/><circle cx="24.5" cy="17.5" r="0.43"/><circle cx="25.5" cy="17.5" r="0.43"/><circle cx="27.5" cy="17.5" r="0.43"/><circle cx="5.5" cy="18.5" r="0.43"/><circle cx="8.5" cy="18.5" r="0.43"/><circle cx="9.5" cy="18.5" r="0.43"/><circle cx="10.5" cy="18.5" r="0.43"/><circle cx="11.5" cy="18.5" r="0.43"/><circle cx="12.5" cy="18.5" r="0.43"/><circle cx="21.5" cy="18.5" r="0.43"/><circle cx="25.5" cy="18.5" r="0.43"/><circle cx="29.5" cy="18.5" r="0.43"/><circle cx="30.5" cy="18.5" r="0.43"/><circle cx="2.5" cy="19.5" r="0.43"/><circle cx="3.5" cy="19.5" r="0.43"/><circle cx="5.5" cy="19.5" r="0.43"/><circle cx="6.5" cy="19.5" r="0.43"/><circle cx="7.5" cy="19.5" r="0.43"/><circle cx="9.5" cy="19.5" r="0.43"/><circle cx="11.5" cy="19.5" r="0.43"/><circle cx="12.5" cy="19.5" r="0.43"/><circle cx="13.5" cy="19.5" r="0.43"/><circle cx="21.5" cy="19.5" r="0.43"/><circle cx="22.5" cy="19.5" r="0.43"/><circle cx="25.5" cy="19.5" r="0.43"/><circle cx="26.5" cy="19.5" r="0.43"/><circle cx="27.5" cy="19.5" r="0.43"/><circle cx="28.5" cy="19.5" r="0.43"/><circle cx="30.5" cy="19.5" r="0.43"/><circle cx="5.5" cy="20.5" r="0.43"/><circle cx="6.5" cy="20.5" r="0.43"/><circle cx="8.5" cy="20.5" r="0.43"/><circle cx="9.5" cy="20.5" r="0.43"/><circle cx="10.5" cy="20.5" r="0.43"/><circle cx="11.5" cy="20.5" r="0.43"/><circle cx="13.5" cy="20.5" r="0.43"/><circle cx="18.5" cy="20.5" r="0.43"/><circle cx="22.5" cy="20.5" r="0.43"/><circle cx="27.5" cy="20.5" r="0.43"/><circle cx="30.5" cy="20.5" r="0.43"/><circle cx="4.5" cy="21.5" r="0.43"/><circle cx="6.5" cy="21.5" r="0.43"/><circle cx="9.5" cy="21.5" r="0.43"/><circle cx="10.5" cy="21.5" r="0.43"/><circle cx="12.5" cy="21.5" r="0.43"/><circle cx="17.5" cy="21.5" r="0.43"/><circle cx="18.5" cy="21.5" r="0.43"/><circle cx="19.5" cy="21.5" r="0.43"/><circle cx="27.5" cy="21.5" r="0.43"/><circle cx="29.5" cy="21.5" r="0.43"/><circle cx="2.5" cy="22.5" r="0.43"/><circle cx="3.5" cy="22.5" r="0.43"/><circle cx="4.5" cy="22.5" r="0.43"/><circle cx="5.5" cy="22.5" r="0.43"/><circle cx="6.5" cy="22.5" r="0.43"/><circle cx="7.5" cy="22.5" r="0.43"/><circle cx="8.5" cy="22.5" r="0.43"/><circle cx="10.5" cy="22.5" r="0.43"/><circle cx="12.5" cy="22.5" r="0.43"/><circle cx="15.5" cy="22.5" r="0.43"/><circle cx="17.5" cy="22.5" r="0.43"/><circle cx="18.5" cy="22.5" r="0.43"/><circle cx="19.5" cy="22.5" r="0.43"/><circle cx="21.5" cy="22.5" r="0.43"/><circle cx="22.5" cy="22.5" r="0.43"/><circle cx="23.5" cy="22.5" r="0.43"/><circle cx="24.5" cy="22.5" r="0.43"/><circle cx="25.5" cy="22.5" r="0.43"/><circle cx="26.5" cy="22.5" r="0.43"/><circle cx="27.5" cy="22.5" r="0.43"/><circle cx="10.5" cy="23.5" r="0.43"/><circle cx="11.5" cy="23.5" r="0.43"/><circle cx="13.5" cy="23.5" r="0.43"/><circle cx="14.5" cy="23.5" r="0.43"/><circle cx="17.5" cy="23.5" r="0.43"/><circle cx="18.5" cy="23.5" r="0.43"/><circle cx="19.5" cy="23.5" r="0.43"/><circle cx="22.5" cy="23.5" r="0.43"/><circle cx="26.5" cy="23.5" r="0.43"/><circle cx="28.5" cy="23.5" r="0.43"/><circle cx="30.5" cy="23.5" r="0.43"/><circle cx="10.5" cy="24.5" r="0.43"/><circle cx="11.5" cy="24.5" r="0.43"/><circle cx="12.5" cy="24.5" r="0.43"/><circle cx="14.5" cy="24.5" r="0.43"/><circle cx="15.5" cy="24.5" r="0.43"/><circle cx="16.5" cy="24.5" r="0.43"/><circle cx="20.5" cy="24.5" r="0.43"/><circle cx="21.5" cy="24.5" r="0.43"/><circle cx="22.5" cy="24.5" r="0.43"/><circle cx="24.5" cy="24.5" r="0.43"/><circle cx="26.5" cy="24.5" r="0.43"/><circle cx="29.5" cy="24.5" r="0.43"/><circle cx="30.5" cy="24.5" r="0.43"/><circle cx="10.5" cy="25.5" r="0.43"/><circle cx="11.5" cy="25.5" r="0.43"/><circle cx="12.5" cy="25.5" r="0.43"/><circle cx="13.5" cy="25.5" r="0.43"/><circle cx="14.5" cy="25.5" r="0.43"/><circle cx="15.5" cy="25.5" r="0.43"/><circle cx="17.5" cy="25.5" r="0.43"/><circle cx="18.5" cy="25.5" r="0.43"/><circle cx="19.5" cy="25.5" r="0.43"/><circle cx="20.5" cy="25.5" r="0.43"/><circle cx="21.5" cy="25.5" r="0.43"/><circle cx="22.5" cy="25.5" r="0.43"/><circle cx="26.5" cy="25.5" r="0.43"/><circle cx="27.5" cy="25.5" r="0.43"/><circle cx="30.5" cy="25.5" r="0.43"/><circle cx="10.5" cy="26.5" r="0.43"/><circle cx="12.5" cy="26.5" r="0.43"/><circle cx="17.5" cy="26.5" r="0.43"/><circle cx="18.5" cy="26.5" r="0.43"/><circle cx="19.5" cy="26.5" r="0.43"/><circle cx="21.5" cy="26.5" r="0.43"/><circle cx="22.5" cy="26.5" r="0.43"/><circle cx="23.5" cy="26.5" r="0.43"/><circle cx="24.5" cy="26.5" r="0.43"/><circle cx="25.5" cy="26.5" r="0.43"/><circle cx="26.5" cy="26.5" r="0.43"/><circle cx="29.5" cy="26.5" r="0.43"/><circle cx="11.5" cy="27.5" r="0.43"/><circle cx="12.5" cy="27.5" r="0.43"/><circle cx="13.5" cy="27.5" r="0.43"/><circle cx="14.5" cy="27.5" r="0.43"/><circle cx="15.5" cy="27.5" r="0.43"/><circle cx="16.5" cy="27.5" r="0.43"/><circle cx="19.5" cy="27.5" r="0.43"/><circle cx="25.5" cy="27.5" r="0.43"/><circle cx="29.5" cy="27.5" r="0.43"/><circle cx="15.5" cy="28.5" r="0.43"/><circle cx="16.5" cy="28.5" r="0.43"/><circle cx="21.5" cy="28.5" r="0.43"/><circle cx="22.5" cy="28.5" r="0.43"/><circle cx="23.5" cy="28.5" r="0.43"/><circle cx="28.5" cy="28.5" r="0.43"/><circle cx="29.5" cy="28.5" r="0.43"/><circle cx="30.5" cy="28.5" r="0.43"/><circle cx="12.5" cy="29.5" r="0.43"/><circle cx="16.5" cy="29.5" r="0.43"/><circle cx="18.5" cy="29.5" r="0.43"/><circle cx="20.5" cy="29.5" r="0.43"/><circle cx="25.5" cy="29.5" r="0.43"/><circle cx="27.5" cy="29.5" r="0.43"/><circle cx="29.5" cy="29.5" r="0.43"/><circle cx="30.5" cy="29.5" r="0.43"/><circle cx="12.5" cy="30.5" r="0.43"/><circle cx="14.5" cy="30.5" r="0.43"/><circle cx="15.5" cy="30.5" r="0.43"/><circle cx="16.5" cy="30.5" r="0.43"/><circle cx="24.5" cy="30.5" r="0.43"/><circle cx="26.5" cy="30.5" r="0.43"/><circle cx="27.5" cy="30.5" r="0.43"/><circle cx="28.5" cy="30.5" r="0.43"/><circle cx="29.5" cy="30.5" r="0.43"/></g><path fill="#111" fill-rule="evenodd" d="M4.2 2h2.6a2.2 2.2 0 0 1 2.2 2.2v2.6a2.2 2.2 0 0 1-2.2 2.2h-2.6a2.2 2.2 0 0 1-2.2-2.2v-2.6a2.2 2.2 0 0 1 2.2-2.2zM4.4 3h2.2a1.4 1.4 0 0 1 1.4 1.4v2.2a1.4 1.4 0 0 1-1.4 1.4h-2.2a1.4 1.4 0 0 1-1.4-1.4v-2.2a1.4 1.4 0 0 1 1.4-1.4z"/><rect x="4" y="4" width="3" height="3" rx="1" fill="#111"/><path fill="#111" fill-rule="evenodd" d="M26.2 2h2.6a2.2 2.2 0 0 1 2.2 2.2v2.6a2.2 2.2 0 0 1-2.2 2.2h-2.6a2.2 2.2 0 0 1-2.2-2.2v-2.6a2.2 2.2 0 0 1 2.2-2.2zM26.4 3h2.2a1.4 1.4 0 0 1 1.4 1.4v2.2a1.4 1.4 0 0 1-1.4 1.4h-2.2a1.4 1.4 0 0 1-1.4-1.4v-2.2a1.4 1.4 0 0 1 1.4-1.4z"/><rect x="26" y="4" width="3" height="3" rx="1" fill="#111"/><path fill="#111" fill-rule="evenodd" d="M4.2 24h2.6a2.2 2.2 0 0 1 2.2 2.2v2.6a2.2 2.2 0 0 1-2.2 2.2h-2.6a2.2 2.2 0 0 1-2.2-2.2v-2.6a2.2 2.2 0 0 1 2.2-2.2zM4.4 25h2.2a1.4 1.4 0 0 1 1.4 1.4v2.2a1.4 1.4 0 0 1-1.4 1.4h-2.2a1.4 1.4 0 0 1-1.4-1.4v-2.2a1.4 1.4 0 0 1 1.4-1.4z"/><rect x="4" y="26" width="3" height="3" rx="1" fill="#111"/><circle cx="16.5" cy="16.5" r="3.6" fill="#111"/><polygon points="14.623,16.390 18.322,14.954 17.659,18.128 16.583,17.328 16.058,17.852 16.003,17.024 17.494,15.700 15.644,16.804" fill="#fff" stroke="#fff" stroke-width="0.193" stroke-linejoin="round"/></svg></a><div class="tg-txt"><span class="tg-cap">Telegram</span><a class="tg-link" href="https://t.me/T1nEx" target="_blank" rel="noopener">@T1nEx</a><span class="tg-note">Наведите камеру телефона на код или нажмите на ник, чтобы написать мне</span></div></div>
+  <div class="foot"><b>Бровкин Дмитрий</b> · видеограф · <a href="tel:+79817779911">+7 981 777-99-11</a> · <a href="https://wa.me/79817779911" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://t.me/T1nEx" target="_blank" rel="noopener">Telegram @T1nEx</a> · <a href="https://vk.ru/t1nex" target="_blank" rel="noopener">ВКонтакте</a></div>
+</main>
+</body></html>
