@@ -194,6 +194,7 @@ const VIDEOS = [
    title:'Интервью: Иванов Дмитрий Евгеньевич', text:'Пластика — это навсегда? Хирург о результатах, ожиданиях и взаимопонимании с пациентом.'},
   {n:4, id:'TOv9IKGYDqk', dur:'0:46', dl:YD + '%D0%9C%D0%B5%D0%B4%D0%B8%D0%BB%D1%8C%D0%B5%D1%80%20%E2%80%94%20%D1%80%D0%B8%D0%BB%D0%B7%20v19.mov', kind:'рилс', title:'Рилс клиники «Медильер»', photo:'reel_DSC05453', sur:'Медильер', nm:'Стоматология', role:'04 · Рилс клиники', chips:[]},
   {n:5, id:'jNZj_DzsmW4', dl:'https://disk.yandex.ru/i/PJpQXEOyg3aVrw', kind:'рилс', dur:'1:27', title:'Перевязка и интервью', photo:'reel_jNZj_DzsmW4_frame', sur:'Перевязка', nm:'и интервью', role:'05 · Рилс клиники', chips:[]},
+  {n:6, id:'CAvndcl79Ys', watch:'https://youtu.be/CAvndcl79Ys', dl:'https://disk.yandex.ru/i/RAmRqJvBnj9d7w', kind:'рилс', dur:'1:37', title:'Разметка перед липоскульптурированием', photo:'reel_CAvndcl79Ys', sur:'Разметка', nm:'перед операцией', role:'06 · Рилс клиники', chips:[]},
 ];
 const PORTRAITS = ['DSC00955','DSC00975','DSC00982','DSC01000','DSC01009','DSC01019','DSC01044','DSC01078','DSC01106','DSC01124','DSC01138','DSC01140','DSC01181','DSC01206','DSC01213','DSC01264','DSC01291','DSC01386','DSC01404'];
 const GAL = 'https://da-spb.art/disk/13-11-2026-foto-personala-kliniki-medilier-w2vxs5/';
@@ -234,7 +235,7 @@ VIDEOS.forEach(v => {
       ${ready ? `<div class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 3l15 9-15 9z"/></svg></div>${v.dur ? `<span class="dur">${v.dur}</span>` : ''}` : `<div class="soon">В производстве</div>`}</div>
     <div class="vb"><span class="k">Ролик ${v.n} · ${v.kind || 'интервью'}</span><h3>${v.title}</h3>${v.text ? `<p>${v.text}</p>` : ''}
       ${v.chips.length ? `<div class="chips">${v.chips.map(c => `<span>${c}</span>`).join('')}</div>` : ''}
-      <div class="acts">${ready || v.dl ? (v.kind && !v.dl ? '' : link(v.dl, 'btn', I.dl, v.kind ? 'Скачать MOV' : 'Высокое качество', 'Высокое качество — скоро')) + (v.sm ? link(v.sm, 'dl', I.dl, 'Стандарт для соцсетей') : '') + (v.id ? link((v.kind ? 'https://www.youtube.com/shorts/' : 'https://youtu.be/') + v.id, 'dl', I.yt, 'YouTube') : '')
+      <div class="acts">${ready || v.dl ? (v.kind && !v.dl ? '' : link(v.dl, 'btn', I.dl, v.kind ? 'Скачать MOV' : 'Высокое качество', 'Высокое качество — скоро')) + (v.sm ? link(v.sm, 'dl', I.dl, 'Стандарт для соцсетей') : '') + (v.id ? link(v.watch || (v.kind ? 'https://www.youtube.com/shorts/' : 'https://youtu.be/') + v.id, 'dl', I.yt, 'YouTube') : '')
         : `<span class="dl off">Появится в ближайшее время</span>`}</div></div>`;
   if (ready) {
     const key = 'med-fb-' + v.n, cm = document.createElement('div'); cm.className = 'cm';
