@@ -124,6 +124,9 @@ footer a{border-bottom:1px solid var(--line)}footer a:hover{color:var(--fg)}
   .why{grid-template-columns:repeat(2,1fr)}.gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}.gal a:nth-child(6){grid-column:span 1}.cta .wrap{grid-template-columns:1fr}.cta .btns{justify-content:flex-start}.nav{display:none}}
 @media(max-width:600px){.wrap{padding:0 18px}.top{padding:20px 18px}.sh{grid-template-columns:1fr;gap:4px}.num{padding:0}section{padding-top:80px}
   .lead{font-size:16px}.facts b{font-size:24px}.pc{padding:26px 20px}.why{grid-template-columns:1fr}.vb{padding:20px}.btn{padding:15px 20px;font-size:12px}.soon{font-size:10px;padding:7px 9px;right:10px;bottom:10px}.play{width:60px;height:60px;right:14px;bottom:48px}}
+.photos{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.photos img{display:block;width:100%;aspect-ratio:2/3;object-fit:contain}
+@media(max-width:760px){.photos{grid-template-columns:repeat(2,1fr)}.photos a:first-child{grid-column:span 2}}
 </style>
 </head>
 <body>
@@ -134,7 +137,7 @@ footer a{border-bottom:1px solid var(--line)}footer a:hover{color:var(--fg)}
 <header class="hero">
   <div class="hero-bg" role="img" aria-label="Фасад ЖК «Новатория»"></div>
   <div class="top"><div class="logo">НОВАТОРИЯ<i>.</i></div>
-    <nav class="nav"><a href="#video">Видеоотчёты</a><a href="#progress">Готовность</a><a href="#about">О комплексе</a><a href="#gallery">Кадры</a></nav></div>
+    <nav class="nav"><a href="#video">Видеоотчёты</a><a href="#progress">Готовность</a><a href="#about">О комплексе</a><a href="#gallery">Фото</a></nav></div>
   <div class="wrap">
     <div class="kick">Новоселье · Ленинградская область</div>
     <h1>ЖК Новатория</h1>
@@ -190,8 +193,8 @@ footer a{border-bottom:1px solid var(--line)}footer a:hover{color:var(--fg)}
 </div></section>
 
 <section id="gallery"><div class="wrap">
-  <div class="sh rv"><div class="num">04</div><div><h2>Кадры со стройки</h2><p class="sub">Из видеоотчётов за октябрь. Нажмите, чтобы открыть крупно.</p></div></div>
-  <div class="gal rv" id="gal"></div>
+  <div class="sh rv"><div class="num">04</div><div><h2>Фотографии со стройки</h2><p class="sub">Нажмите, чтобы открыть крупно.</p></div></div>
+  <div class="photos rv" id="photos"></div><h3 style="margin:40px 0 20px">Кадры из видеоотчётов за октябрь</h3><div class="gal rv" id="gal"></div>
 </div></section>
 
 <div class="cta rv"><svg class="mark"><use href="#star"/></svg><div class="wrap">
@@ -262,11 +265,12 @@ document.querySelectorAll('[data-p]').forEach(box => {
     return `<div class="row"><div class="l"><span>${n}</span><b>${p}%</b></div><div class="bar"><i data-w="${p}"></i></div></div>`; }).join('');
 });
 // Галерея
-const G = ['r1_122','r1_1','r2_46','r1_116','r2_6','r2_1','r1_61','r2_86','r2_81'];
+const photos = ["DSC02047", "DSC02066", "DSC02076", "DSC02162", "DSC02170"];
+const G = [...photos,'r1_122','r1_1','r2_46','r1_116','r2_6','r2_1','r1_61','r2_86','r2_81'];
 const gal = document.getElementById('gal');
 G.forEach((n, i) => { const a = document.createElement('a'); a.href = `img/${n}.jpg`;
-  a.innerHTML = `<img src="img/${n}${i === 0 ? '' : '_s'}.jpg" alt="Кадр со стройки ЖК «Новатория»" loading="lazy">`;
-  a.onclick = e => { e.preventDefault(); show(i); }; gal.appendChild(a); });
+  a.innerHTML = `<img src="img/${n}${i === photos.length ? '' : '_s'}.jpg" alt="Кадр со стройки ЖК «Новатория»" loading="lazy">`;
+  a.onclick = e => { e.preventDefault(); show(i); }; (i < photos.length ? document.getElementById('photos') : gal).appendChild(a); });
 const lb = document.getElementById('lb'), lbi = lb.querySelector('img'); let cur = 0;
 function show(i) { cur = (i + G.length) % G.length; lbi.src = `img/${G[cur]}.jpg`; lb.classList.add('on'); }
 lb.querySelector('.x').onclick = () => lb.classList.remove('on');
