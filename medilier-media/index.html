@@ -184,18 +184,17 @@ p{margin:0}.gl{color:var(--muted);margin:0 0 24px;font-size:15px;max-width:760px
    VIDEOS: id — ID ролика YouTube (пусто — «В производстве»); dl — ссылка на файл высокого качества; sm — ссылка на файл для соцсетей; dur — длительность.
    PORT_LINKS: ссылки под портретами (онлайн-галерея, архив ретуши). Пусто — кнопка «скоро».
    ALBUMS: фотокаталоги; url — открыть галерею, dl — скачать архив, cov — 3 кадра обложки из img/, count — подпись. */
-const YD = 'https://disk.yandex.ru/d/ZXJl1KJIr7IP5g/';
 const VIDEOS = [
-  {n:1, id:'3HLkrqS06_8', dl:YD + 'Бойко интервью с хирургом качество.mov', sm:YD + 'Бойко интервью с хирургом версия для соцсетей.mov', dur:'3:31', photo:'DSC00955', sur:'Бойко', nm:'Александр Игоревич', role:'Пластический хирург', chips:[],
+  {n:1, id:'3HLkrqS06_8', dur:'3:31', photo:'DSC00955', sur:'Бойко', nm:'Александр Игоревич', role:'Пластический хирург', chips:[],
    title:'Интервью: Бойко Александр Игоревич', text:'Что важно знать перед операцией и как выбрать своего хирурга: доверие, консультация и честный разговор о результате.'},
-  {n:2, id:'OCdTV8H4eTA', dl:YD + 'Маковская — монтаж v4.mov', sm:YD + 'Маковская — монтаж v4 версия для соцсетей.mov', dur:'2:52', photo:'DSC01291', sur:'Маковская', nm:'Анна Юрьевна', role:'Пластический хирург', chips:['Пластика век','Пластика лица','Маммопластика','Интимная пластика'],
+  {n:2, id:'OCdTV8H4eTA', dur:'2:52', photo:'DSC01291', sur:'Маковская', nm:'Анна Юрьевна', role:'Пластический хирург', chips:['Пластика век','Пластика лица','Маммопластика','Интимная пластика'],
    title:'Интервью: Маковская Анна Юрьевна', text:'Страхи и мифы пациентов — блефаропластика, импланты, восстановление — и спокойные ответы хирурга.'},
-  {n:3, id:'HijTSyBpK0M', dl:YD + 'Иванов — монтаж v4 (под ваши каты).mov', sm:YD + 'Иванов — монтаж v4 версия для соцсетей.mov', dur:'2:59', photo:'DSC01206', sur:'Иванов', nm:'Дмитрий Евгеньевич', role:'Пластический хирург', chips:['Лицо','Молочные железы','Контуры тела'],
+  {n:3, id:'HijTSyBpK0M', dur:'2:59', photo:'DSC01206', sur:'Иванов', nm:'Дмитрий Евгеньевич', role:'Пластический хирург', chips:['Лицо','Молочные железы','Контуры тела'],
    title:'Интервью: Иванов Дмитрий Евгеньевич', text:'Пластика — это навсегда? Хирург о результатах, ожиданиях и взаимопонимании с пациентом.'},
-  {n:4, id:'TOv9IKGYDqk', dur:'0:46', dl:YD + '%D0%9C%D0%B5%D0%B4%D0%B8%D0%BB%D1%8C%D0%B5%D1%80%20%E2%80%94%20%D1%80%D0%B8%D0%BB%D0%B7%20v19.mov', kind:'рилс', title:'Рилс клиники «Медильер»', photo:'reel_DSC05453', sur:'Медильер', nm:'Стоматология', role:'04 · Рилс клиники', chips:[]},
-  {n:5, id:'jNZj_DzsmW4', dl:'https://disk.yandex.ru/i/PJpQXEOyg3aVrw', kind:'рилс', dur:'1:27', title:'Перевязка и интервью', photo:'reel_jNZj_DzsmW4_frame', sur:'Перевязка', nm:'и интервью', role:'05 · Рилс клиники', chips:[]},
-  {n:6, id:'CAvndcl79Ys', watch:'https://youtu.be/CAvndcl79Ys', dl:'https://disk.yandex.ru/i/RAmRqJvBnj9d7w', kind:'рилс', dur:'1:37', title:'Разметка перед липоскульптурированием', photo:'reel_CAvndcl79Ys', sur:'Разметка', nm:'перед операцией', role:'06 · Рилс клиники', chips:[]},
-  {n:7, id:'fqX3sBQfZrM', dl:'https://disk.yandex.ru/i/3fre15ByEpqBqw', kind:'рилс', title:'Рилс с Анастасией', photo:'reel_fqX3sBQfZrM', sur:'Анастасия', nm:'', role:'07 · Рилс клиники', chips:[]},
+  {n:4, id:'TOv9IKGYDqk', dur:'0:46', kind:'рилс', title:'Рилс клиники «Медильер»', photo:'reel_DSC05453', sur:'Медильер', nm:'Стоматология', role:'04 · Рилс клиники', chips:[]},
+  {n:5, id:'jNZj_DzsmW4', kind:'рилс', dur:'1:27', title:'Перевязка и интервью', photo:'reel_jNZj_DzsmW4_frame', sur:'Перевязка', nm:'и интервью', role:'05 · Рилс клиники', chips:[]},
+  {n:6, id:'CAvndcl79Ys', watch:'https://youtu.be/CAvndcl79Ys', kind:'рилс', dur:'1:37', title:'Разметка перед липоскульптурированием', photo:'reel_CAvndcl79Ys', sur:'Разметка', nm:'перед операцией', role:'06 · Рилс клиники', chips:[]},
+  {n:7, id:'fqX3sBQfZrM', kind:'рилс', title:'Рилс с Анастасией', photo:'reel_fqX3sBQfZrM', sur:'Анастасия', nm:'', role:'07 · Рилс клиники', chips:[]},
 ];
 const GAL = 'https://da-spb.art/disk/13-11-2026-foto-personala-kliniki-medilier-w2vxs5/';
 const RETOUCHED = [
@@ -241,7 +240,7 @@ VIDEOS.forEach(v => {
       ${ready ? `<div class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 3l15 9-15 9z"/></svg></div>${v.dur ? `<span class="dur">${v.dur}</span>` : ''}` : `<div class="soon">В производстве</div>`}</div>
     <div class="vb"><span class="k">Ролик ${v.n} · ${v.kind || 'интервью'}</span><h3>${v.title}</h3>${v.text ? `<p>${v.text}</p>` : ''}
       ${v.chips.length ? `<div class="chips">${v.chips.map(c => `<span>${c}</span>`).join('')}</div>` : ''}
-      <div class="acts">${ready || v.dl ? (v.kind && !v.dl ? '' : link(v.dl, 'btn', I.dl, v.kind ? 'Скачать MOV' : 'Высокое качество', 'Высокое качество — скоро')) + (v.sm ? link(v.sm, 'dl', I.dl, 'Стандарт для соцсетей') : '') + (v.id ? link(v.watch || (v.kind ? 'https://www.youtube.com/shorts/' : 'https://youtu.be/') + v.id, 'dl', I.yt, 'YouTube') : '')
+      <div class="acts">${ready || v.dl || v.sm ? (v.dl ? link(v.dl, 'btn', I.dl, v.kind ? 'Скачать MOV' : 'Высокое качество') : '') + (v.sm ? link(v.sm, 'dl', I.dl, 'Стандарт для соцсетей') : '') + (v.id ? link(v.watch || (v.kind ? 'https://www.youtube.com/shorts/' : 'https://youtu.be/') + v.id, 'dl', I.yt, 'YouTube') : '')
         : `<span class="dl off">Появится в ближайшее время</span>`}</div></div>`;
   if (ready) {
     const key = 'med-fb-' + v.n, cm = document.createElement('div'); cm.className = 'cm';
