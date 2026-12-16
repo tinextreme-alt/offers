@@ -1,18 +1,185 @@
-<!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#141519"><title>Reels для ресторана · Дмитрий Бровкин</title><meta name="description" content="Съёмка и монтаж вертикальных роликов для ресторана. Два часа съёмки под ключ — 10 000 ₽.">
-<style>
-:root{color-scheme:dark;--bg:#141519;--panel:#1b1d22;--line:#39393d;--fg:#faf3e9;--muted:#c4c0bb;--warm:#f6bd8b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,sans-serif}a{color:inherit}a:focus-visible{outline:2px solid var(--warm);outline-offset:4px}p,h1,h2,h3{margin:0}.wrap{width:min(1060px,calc(100% - 36px));margin:auto}.mono{font:650 12px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em;color:var(--warm)}header{border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 75% 35%,#3b2a25,transparent 58%),linear-gradient(180deg,#17181b,#141519)}nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0;border-bottom:1px solid var(--line)}nav a{text-decoration:none}.hero{padding:55px 0;display:grid;grid-template-columns:1.55fr .95fr;gap:32px;align-items:center}h1{font-size:clamp(42px,8vw,82px);letter-spacing:-.07em;line-height:.98;margin:12px 0 20px}h1 span{display:block;color:var(--warm)}.lead{max-width:500px;font-size:clamp(16px,2.1vw,20px);color:var(--muted)}.plate{border:1px solid #6f5446;border-radius:20px;position:relative;overflow:hidden;padding:25px;background:#1f1b1c;min-width:0}.plate strong{display:block;font-size:clamp(40px,6.1vw,59px);letter-spacing:-.06em;line-height:1.05;margin:7px 0 10px}.rate{color:var(--muted);padding-top:12px;border-top:1px solid #664f42;margin-top:14px}.frame{width:100%;height:104px;display:block;margin-bottom:12px;color:var(--warm)}.scan{animation:sw 6s ease-in-out infinite}@keyframes sw{0%,100%{transform:translateX(0);opacity:.2}48%{transform:translateX(170px);opacity:.8}49%{opacity:0}60%{opacity:0}}main section{padding:32px 0;border-bottom:1px solid var(--line)}h2{font-size:clamp(26px,4vw,36px);line-height:1.12;letter-spacing:-.04em;margin-bottom:15px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{padding:21px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}.card h3{margin:6px 0;font-size:19px}.muted,.card p:not(.mono){color:var(--muted)}.note{border-left:2px solid var(--warm);padding-left:12px;margin-top:16px;color:var(--muted)}.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.btn{display:inline-flex;align-items:center;min-height:44px;padding:9px 14px;border:1px solid var(--line);border-radius:9px;text-decoration:none}.btn.primary{background:var(--warm);color:#231714;font-weight:700}.btn:hover{border-color:var(--warm)}footer{padding:21px 0 28px;color:var(--muted);font-size:14px}
-@media(max-width:730px){.hero,.grid{grid-template-columns:1fr}.hero{padding:35px 0;gap:22px}.frame{height:80px}}
-@media(prefers-reduced-motion:reduce){.scan{animation:none}}@media print{:root{color-scheme:light;--bg:white;--fg:#201714;--panel:white;--muted:#47423e;--line:#ccc;--warm:#824722}header,.plate{background:white}.scan{animation:none}.card,.plate{break-inside:avoid}}
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="offer-revision" content="kitchen-pass-blender-v2"><meta name="theme-color" content="#0A0B0F"><title>Reels для ресторана · Дмитрий Бровкин</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Inter:wght@400;500;600&display=swap"><style>
+/* Оффер light-interview: «тёмный зал» — графит, тёплый луч прожектора #F2A53A, холодный контровой #6FB7FF */
+:root{--bg:#0A0B0F;--bg2:#101219;--card:#151821;--card2:#1B1F2A;--line:#262B38;--fg:#F4F1EA;--text:#C4C7D0;--muted:#8A90A0;--ac:#F2A53A;--ac-d:#FFC36B;--ac-soft:rgba(242,165,58,.09);--cold:#6FB7FF;--display:'Unbounded',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.6 var(--body)}a{color:inherit}
+img{max-width:100%;display:block}
+.sheet{max-width:1080px;margin:0 auto;padding:0 28px}
+/* шапка — луч прожектора */
+.top{position:relative;overflow:hidden;border-bottom:1px solid var(--line);
+  background:radial-gradient(ellipse 55% 75% at 30% -10%,rgba(242,165,58,.22),transparent 70%),radial-gradient(ellipse 40% 60% at 95% 110%,rgba(111,183,255,.13),transparent 70%),var(--bg)}
+.top:before{content:"";position:absolute;left:12%;top:-40%;width:38%;height:160%;background:linear-gradient(180deg,rgba(255,214,150,.16),rgba(255,214,150,0) 70%);transform:rotate(18deg);filter:blur(28px);pointer-events:none}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,57%) minmax(0,43%);gap:40px;align-items:center;max-width:1080px;margin:0 auto;padding:56px 28px 48px}
+.hero>img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;box-shadow:0 30px 80px -30px rgba(242,165,58,.35),0 0 0 1px rgba(255,255,255,.06)}
+.kick{font:500 11.5px var(--body);letter-spacing:.22em;color:var(--ac);text-transform:uppercase;margin-bottom:18px}
+h1{font:500 clamp(28px,3.7vw,42px)/1.15 var(--display);color:var(--fg);margin:0 0 20px;letter-spacing:-.01em;text-wrap:balance}
+h1 em{font-style:normal;color:var(--ac);text-shadow:0 0 34px rgba(242,165,58,.45)}
+h2{font:500 22px/1.25 var(--display);color:var(--fg);margin:0;text-wrap:balance}
+h3{font:600 16px/1.35 var(--body);color:var(--fg);margin:0}
+p{margin:0}
+.lead{max-width:560px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.chips span{font-size:12.5px;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--text)}
+.who{margin-top:24px;font-size:14px}.who b{color:var(--fg);font-weight:600}.who a{color:var(--ac-d);text-decoration:none;white-space:nowrap}
+.down{display:inline-flex;gap:8px;align-items:center;margin-top:14px;font:500 13.5px var(--body);color:var(--ac-d);text-decoration:none}
+.gh{display:flex;gap:14px;align-items:baseline;margin:60px 0 8px;padding-top:18px;border-top:1px solid var(--line)}
+.gh .n{font:500 12px var(--body);color:var(--ac);letter-spacing:.14em}
+.gl{color:var(--muted);margin:0 0 20px;font-size:14.5px;max-width:800px}
+.k{font:600 10.5px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--ac)}
+.k.c{color:var(--cold)}
+/* короткий ответ */
+.answer{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.answer a{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 20px 18px;text-decoration:none;transition:border-color .2s}
+.answer a:hover{border-color:var(--ac)}
+.answer strong{font:500 26px/1.15 var(--display);color:var(--fg);font-variant-numeric:tabular-nums}
+.answer b{font:600 14.5px/1.35 var(--body);color:var(--fg)}.answer p{font-size:13.5px;line-height:1.45}
+.answer a.hit{background:linear-gradient(160deg,rgba(242,165,58,.16),rgba(242,165,58,.04));border-color:var(--ac)}
+.answer a.hit strong{color:var(--ac-d)}
+/* идея */
+.lines{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.line{position:relative;background:var(--card);border-radius:18px;padding:24px 24px 22px;overflow:hidden;display:flex;flex-direction:column;gap:12px}
+.line:before{content:"";position:absolute;right:-60px;top:-80px;width:220px;height:220px;border-radius:50%;filter:blur(40px);opacity:.35}
+.line.warm:before{background:var(--ac)}.line.cold:before{background:var(--cold)}
+.line h3{font:500 18px/1.3 var(--display);position:relative}
+.line ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:7px;font-size:14px;position:relative}
+.weave{margin-top:14px;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;font:600 11px/1.3 var(--body);letter-spacing:.04em;text-transform:uppercase;text-align:center}
+.weave span{padding:12px 6px;border-radius:10px}
+.weave .w{background:rgba(242,165,58,.14);color:var(--ac-d)}.weave .c{background:rgba(111,183,255,.13);color:var(--cold)}.weave .b{background:rgba(255,255,255,.05);color:var(--text)}
+.wnote{font-size:13px;color:var(--muted);margin-top:8px}
+/* как снимаем */
+.kit{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kit div{min-width:0;background:var(--card);border-radius:14px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px;hyphens:auto;overflow-wrap:break-word}
+.kit svg{margin-bottom:4px}.kit b{font:600 14.5px/1.3 var(--body);color:var(--fg)}.kit p{font-size:13px;color:var(--muted);line-height:1.45}
+.inline-link{display:flex;gap:12px;align-items:center;margin-top:12px;font-size:14px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.inline-link a{color:var(--ac-d);font-weight:600;text-decoration:none;white-space:nowrap}
+/* тарифы */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tier{position:relative;background:var(--card);border-radius:18px;padding:24px 22px 22px;display:flex;flex-direction:column;gap:6px;border:1.5px solid var(--line)}
+.tier.hit{background:linear-gradient(170deg,#241C12,#151821 60%);border-color:var(--ac);box-shadow:0 20px 60px -28px rgba(242,165,58,.6)}
+.tier .badge{position:absolute;top:-12px;left:20px;font:600 10.5px var(--body);letter-spacing:.12em;text-transform:uppercase;background:var(--ac);color:#1A1206;padding:5px 9px;border-radius:6px}
+.tier .name{font:600 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--fg)}
+.tier .tp{font:500 30px/1.15 var(--display);color:var(--fg);margin-top:6px;font-variant-numeric:tabular-nums}
+.tier.hit .tp{color:var(--ac-d)}
+.tier .old{font-size:13.5px;color:var(--muted);text-decoration:line-through}
+.tier .sub{font-size:13.5px;color:var(--text)}
+.tier ul{margin:10px 0 0;padding-left:1.05em;display:flex;flex-direction:column;gap:6px;font-size:13.5px;line-height:1.4}
+/* расчёт */
+.offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:30px;background:var(--ac-soft);border:1.5px solid var(--ac);border-radius:20px;padding:28px;align-items:start;margin-top:16px}
+.offer .left{display:flex;flex-direction:column;gap:12px}
+.offer .left ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.reels5{display:flex;gap:6px;margin-top:4px}.reels5 i{flex:1;aspect-ratio:9/16;border-radius:7px;background:linear-gradient(180deg,rgba(242,165,58,.35),rgba(111,183,255,.18));border:1px solid rgba(255,255,255,.08)}
+.calc{display:flex;flex-direction:column;font-size:14.5px}
+.calc div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px dashed rgba(242,165,58,.3)}
+.calc div span:last-child{font-weight:600;color:var(--fg);white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.calc div.hd{font:600 10.5px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ac);border-bottom:2px solid var(--ac);padding-top:0}
+.calc div.hd span:last-child{font:inherit;color:inherit}
+.calc div.tot{border-bottom:none;padding-top:16px}
+.calc div.tot span:first-child{font:500 17px var(--display);color:var(--fg)}
+.calc div.tot span:last-child{font:500 26px var(--display);color:var(--ac-d)}
+.calc i{font-style:normal;color:var(--muted);font-size:13px;display:block}
+.note{font-size:13px;color:var(--muted)}
+.extra{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.extra div{background:var(--card);border-radius:12px;padding:14px 16px}.extra b{display:block;font:500 17px/1.25 var(--display);color:var(--fg);margin-bottom:4px}.extra p{font-size:13px;color:var(--muted);line-height:1.4}
+/* свет */
+.light{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px}
+.big{background:linear-gradient(160deg,rgba(242,165,58,.14),rgba(242,165,58,.02) 70%);border:1.5px solid var(--ac);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.big strong{font:500 34px/1.1 var(--display);color:var(--ac-d)}
+.big ul,.pack ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:7px;font-size:14px}
+.pack{background:var(--card);border-radius:18px;padding:22px 24px;display:flex;flex-direction:column;gap:12px}
+.pack h3{font:500 18px/1.3 var(--display)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+/* монтаж */
+.post{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.post div{background:var(--card);border-radius:14px;padding:18px 20px;border-top:2px solid var(--ac)}
+.post div:nth-child(even){border-top-color:var(--cold)}
+.post b{display:block;font:600 14.5px/1.3 var(--body);color:var(--fg);margin-bottom:4px}.post p{font-size:13.5px;line-height:1.45}
+/* этапы */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.steps div{border-top:2px solid var(--ac);padding-top:10px;font-size:14px}.steps b{display:block;font:600 12px var(--body);letter-spacing:.06em;color:var(--ac);margin-bottom:4px;text-transform:uppercase}
+.steps strong{display:block;font:500 19px/1.2 var(--display);color:var(--fg);margin-bottom:4px}
+/* работы */
+.wide{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--card);border-radius:18px;padding:14px;margin-top:14px;text-decoration:none;transition:box-shadow .2s}
+.wide:hover{box-shadow:0 0 0 1.5px var(--ac)}
+.wide .pic{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}.wide .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.wide b{font:600 17px/1.3 var(--body);color:var(--fg);display:block;margin:6px 0}.wide p{font-size:13.5px;color:var(--muted);line-height:1.5}
+.pic i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(10,11,15,.72);backdrop-filter:blur(6px);box-shadow:0 0 0 1.5px var(--ac);display:grid;place-items:center;transition:transform .2s}
+.pic em{position:absolute;left:10px;top:10px;font:600 10.5px var(--body);font-style:normal;letter-spacing:.1em;text-transform:uppercase;background:rgba(10,11,15,.75);color:var(--ac-d);padding:5px 8px;border-radius:6px}
+.wide:hover .pic i,.reel:hover .pic i{transform:scale(1.08)}
+.stills{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.stills img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
+.exp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start;margin-top:14px}
+.reel{display:flex;flex-direction:column;gap:8px;text-decoration:none}
+.reel .pic{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000}
+.reel .pic img{width:100%;height:100%;object-fit:cover}
+.reel b{font:600 14px/1.3 var(--body);color:var(--fg)}.reel span{font-size:13px;color:var(--muted);line-height:1.4}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.case{display:flex;flex-direction:column;gap:10px;background:var(--card);border-radius:14px;padding:14px;text-decoration:none;transition:box-shadow .2s}
+.case:hover{box-shadow:0 0 0 1.5px var(--ac)}
+.case .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.case .thumbs img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px}
+.case b{font:600 15px/1.3 var(--body);color:var(--fg)}.case p{font-size:13px;color:var(--muted);line-height:1.45}
+.case i{font:600 13px var(--body);font-style:normal;color:var(--ac-d);margin-top:auto}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kitlink{display:flex;align-items:center;gap:16px;background:var(--card);border-left:3px solid var(--ac);border-radius:12px;padding:16px 20px;text-decoration:none}
+.kitlink b{font:600 15px var(--body);color:var(--fg)}.kitlink span{color:var(--muted);font-size:13.5px}.kitlink i{margin-left:auto;font:600 13.5px var(--body);font-style:normal;background:var(--ac);color:#1A1206;padding:10px 16px;border-radius:8px;white-space:nowrap;transition:filter .2s}.kitlink:hover i{filter:brightness(1.1)}
+.call{display:flex;gap:18px;align-items:center;background:var(--ac-soft);border:1.5px solid var(--ac);border-radius:16px;padding:20px 24px;margin-top:44px}
+.call svg{flex:none}.call b{display:block;font:500 18px/1.3 var(--display);color:var(--fg);margin-bottom:4px}.call p{font-size:14px}
+.call a{color:var(--ac-d);font-weight:600;text-decoration:none}
+.foot{color:var(--muted);font-size:13px;padding:20px 0 44px;border-top:1px solid var(--line);margin-top:44px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}.foot a{color:var(--ac-d);text-decoration:none}.foot b{color:var(--fg)}
+/* Telegram */
+.tg{--tg-ac:var(--ac);display:flex;gap:18px;align-items:center}
+.tg-qr{flex:none;width:128px;height:128px;padding:4px;background:#fff;border-radius:14px;display:block}
+.tg-qr svg{display:block;width:100%;height:100%}
+.tg-txt{display:flex;flex-direction:column;gap:6px;min-width:0}
+.tg-cap{font:600 .72rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--tg-ac)}
+.tg-link{font:500 1.2rem/1.2 var(--display);color:var(--fg);text-decoration:none}
+.tg-link:hover{color:var(--tg-ac)}
+.tg-note{font-size:.85rem;line-height:1.4;color:var(--muted)}
+.tg-card{background:var(--card);border-radius:14px;padding:18px;margin-top:20px}
+@media(max-width:900px){.kit,.extra{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.post,.cases,.answer{grid-template-columns:1fr}.tiers{grid-template-columns:1fr;gap:20px}.weave{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.sheet{padding:0 16px}.hero{grid-template-columns:1fr;gap:22px;padding:28px 16px 30px}.hero>img{order:-1;aspect-ratio:4/3}
+  .lines,.two,.light,.offer,.links,.wide{grid-template-columns:1fr}.exp{gap:8px}.reel b{font-size:12.5px}.reel span{font-size:11.5px}.reel .pic i{width:42px;height:42px;margin:-21px 0 0 -21px}.reel .pic em{font-size:9px;padding:4px 6px;left:6px;top:6px}
+  .steps{grid-template-columns:1fr 1fr}.stills{gap:6px}
+  h2{font-size:19px}.kitlink{flex-wrap:wrap}.kitlink i{margin-left:0}.offer{padding:20px}.call{flex-direction:column;align-items:flex-start}}
+
+.hero{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:38px}.hero p.lead{max-width:530px}.kitchen{position:relative;margin:0;isolation:isolate;border-radius:20px;overflow:hidden;border:1px solid #55422c;background:#17171b;box-shadow:0 27px 70px -32px #df943975}.kitchen video{width:100%;display:block;aspect-ratio:367/421;object-fit:cover}.kitchen:after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,#0b0b10b0);z-index:0;pointer-events:none}.kitchen figcaption{position:absolute;z-index:1;bottom:15px;left:16px;right:60px;color:#ffe1b9;font:600 10px var(--body);letter-spacing:.16em;text-transform:uppercase}.kitchen button{position:absolute;z-index:2;right:11px;bottom:9px;background:#101118c7;border:1px solid #ffc36b8c;color:white;border-radius:40px;width:44px;height:44px;cursor:pointer;font-size:16px}.gh{scroll-margin:20px}.ember{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ffc36b;box-shadow:0 0 16px #f7a545;animation:glow 3s ease-in-out infinite;margin-right:8px}@keyframes glow{50%{opacity:.52;box-shadow:0 0 5px #f7a545}}.wide img{background:#1b1720}.story{margin-top:14px}.story .kit b{color:var(--ac-d)}.story .kit{margin-top:10px}.splitphotos{display:grid;grid-template-columns:1fr 1fr;gap:12px}.splitphotos .case img{aspect-ratio:16/9;width:100%;object-fit:cover;border-radius:9px}.social{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.social a{padding:9px 13px;border:1px solid var(--line);border-radius:8px;text-decoration:none}.social a:hover{border-color:var(--ac)}a:focus-visible,button:focus-visible{outline:2px solid var(--ac-d);outline-offset:3px}.call{justify-content:space-between}.call a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}.calc .tot span:last-child{font-size:clamp(20px,4.7vw,26px)}@media(max-width:700px){.hero,.splitphotos{grid-template-columns:1fr}.kitchen{max-width:440px;margin-inline:auto;width:100%}.kitchen video{aspect-ratio:1/1;object-position:50% 54%}.gh{margin-top:35px}.call{gap:7px}.wide{gap:12px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ember{animation:none}} 
 </style></head><body>
-<header><div class="wrap"><nav><a class="mono" href="../showreel/">ДА, сниму</a><span class="mono">Коммерческое предложение</span></nav>
-<div class="hero"><div><p class="mono">Съёмка + монтаж · 9:16</p><h1>Reels <span>для ресторана</span></h1><p class="lead">От первого плана до готового ролика: блюда крупно, кухня в работе и атмосфера зала. Подготовлю вертикальные видео для соцсетей.</p></div>
-<div class="plate"><svg class="frame" viewBox="0 0 270 105" fill="none" aria-hidden="true"><g stroke="currentColor"><path opacity=".6" d="M22 30V12h19m185 0h19v18m0 43v18h-19m-185 0H22V73M22 52h224M134 12v79" stroke-dasharray="4 4"/><circle cx="134" cy="52" r="36"/><circle cx="134" cy="52" r="27" opacity=".52"/><path d="M113 56c15-20 27-23 42-11m-32 19c13-12 21-14 32-10" opacity=".7"/><path class="scan" d="M49 15v75" opacity=".7"/></g><text x="26" y="104" fill="currentColor" font-size="8" font-family="monospace">FRAME / 01</text><text x="205" y="104" fill="currentColor" font-size="8" font-family="monospace">REC · 9:16</text></svg><p class="mono">Пакет под ключ</p><strong>10 000 ₽</strong><p>2 часа съёмки + монтаж согласованных роликов</p><p class="rate">5 000 ₽ за час съёмки, монтаж включён в пакет.</p></div></div></div></header>
-<main class="wrap"><section><h2>Что входит</h2><div class="grid">
-<article class="card"><p class="mono">01 / Подготовка</p><h3>Идеи и план кадров</h3><p>Выбираем темы и референсы, расставляем приоритеты по блюдам и сценам.</p></article>
-<article class="card"><p class="mono">02 / Площадка</p><h3>Съёмка в ресторане</h3><p>Снимаю блюда, подачу, работу команды и интерьер. Камера Sony α7 V, стабилизатор и свет по задаче.</p></article>
-<article class="card"><p class="mono">03 / Постпродакшн</p><h3>Готовые Reels</h3><p>Отбор кадров, монтаж, цвет, работа со звуком, музыка с подходящей лицензией, титры при необходимости. Передача в MP4 9:16.</p></article></div>
-<p class="note">Количество роликов, хронометраж, сроки и объём правок согласуем до съёмки. Стоимость пакета включает монтаж именно этого объёма.</p></section>
-<section><h2>Что можно снять</h2><div class="grid"><article class="card"><h3>От кухни до стола</h3><p>Работа шефа, финальный штрих и подача в одном коротком ролике.</p></article><article class="card"><h3>Фирменное блюдо</h3><p>Ингредиенты, фактуры и звук крупным планом.</p></article><article class="card"><h3>Вечер в ресторане</h3><p>Свет в зале, сервировка и детали, по которым узнают ваше место.</p></article></div></section>
-<section><h2>Примеры работ</h2><p class="muted">В шоуриле есть «Секретный ингредиент», рекламный ролик профессионального кухонного оборудования со сценой с шефом.</p><div class="cta"><a class="btn primary" href="../showreel/">Открыть шоурил</a><a class="btn" href="https://da-spb.art/">Портфолио</a></div></section>
-</main><footer class="wrap">Дмитрий Бровкин · видео и монтаж · Санкт-Петербург</footer></body></html>
+<div class="top"><header class="hero"><div>
+<div class="kick">Коммерческое предложение · ДА, сниму</div>
+<h1>Reels для ресторана: <em>шеф в кадре</em></h1>
+<p class="lead">От горячего цеха до подачи: руки шефа, пар над блюдом и финальный штрих крупным планом. Снимаю и монтирую вертикальные ролики для соцсетей.</p>
+<div class="chips"><span>2 часа на площадке</span><span>Съёмка + монтаж</span><span>Вертикаль 9:16</span><span>DaVinci Resolve</span></div>
+<div class="who"><b>Дмитрий Бровкин</b> · видеограф · Санкт-Петербург</div>
+<a class="down" href="#works">↓ Ролик с шефом, раскадровка и примеры работ</a>
+</div><figure class="kitchen">
+<video id="kitchen-video" muted playsinline loop preload="none" poster="kitchen-pass.jpg" aria-label="3D-анимация: шеф добавляет зелень, над тарелкой поднимается пар"><source src="kitchen-pass.mp4" type="video/mp4"></video>
+<figcaption><span class="ember"></span>Кухня в работе · 3D-анимация в Blender</figcaption><button id="motion" type="button" aria-label="Воспроизвести анимацию">▶</button></figure>
+</header></div>
+<main class="sheet">
+<div class="gh" id="price"><span class="n">01</span><h2>Стоимость под ключ</h2></div>
+<div class="offer"><div class="left"><span class="k">Ресторанные Reels</span><h3>От идеи до готовых файлов</h3><ul><li>Идеи, референсы и план кадров.</li><li>Два часа съёмки: шеф, блюда, кухня и детали зала.</li><li>Монтаж согласованных роликов: цвет, звук, музыка с подходящей лицензией, титры при необходимости.</li></ul></div><div class="calc"><div class="hd"><span>Позиция</span><span>Стоимость</span></div><div><span>2 часа съёмки<i>5 000 ₽ за час</i></span><span>10 000 ₽</span></div><div><span>Монтаж согласованных роликов</span><span>Включён</span></div><div class="tot"><span>Итого</span><span>10 000 ₽</span></div></div></div>
+<p class="wnote">Количество и длительность роликов, сроки готовности и объём правок согласуем до съёмки.</p>
+
+<div class="gh" id="works"><span class="n">02</span><h2>Первый референс: ролик с шефом</h2></div>
+<a class="wide" href="../showreel/" target="_blank" rel="noopener"><div class="pic"><img src="../showreel/img/wk-vak.jpg" alt="Кадр из ролика «Секретный ингредиент»" loading="lazy"><em>Видео · в шоуриле</em><i aria-hidden="true">▶</i></div><div><span class="k">«Секретный ингредиент»</span><b>Кухня, шеф и вертикальная версия</b><p>В шоуриле выберите «Секретный ингредиент» — рилс для ПРОФПАКМАШ. Это вертикальная версия ролика с шефом, монтажом в такт и титрами.</p></div></a>
+<div class="story pack"><span class="k">Раскадровка · вариант для вашего ресторана</span><h3>Фирменное блюдо глазами шефа</h3><div class="kit">
+<div><b>01 · Хук</b><p>0–3 с. Очень крупно: соус льётся на тарелку. Слышим кухню.</p></div>
+<div><b>02 · Шеф</b><p>3–9 с. Средний план с проходом вдоль стола, шеф в работе.</p></div>
+<div><b>03 · Детали</b><p>9–19 с. Руки, огонь, пар и фактура блюда в ритме склеек.</p></div>
+<div><b>04 · Подача</b><p>19–26 с. Зелень крупно, тарелка целиком, название блюда.</p></div></div><p class="note">Это раскадровка нового ролика: из примера берём подачу и ритм, а кадры снимаем в вашем ресторане. <a href="../avito-reel/">Пример раскадровки на странице сдачи проекта →</a></p></div>
+
+<div class="gh" id="delivery"><span class="n">03</span><h2>Как я показываю работу клиентам</h2></div>
+<p class="gl">Примеры проектных страниц: можно посмотреть готовое видео и фото, а способ передачи файлов согласуем заранее.</p>
+<div class="splitphotos">
+<a class="case" href="../h2o/"><img src="../showreel/img/h2o-1.jpg" alt="" loading="lazy"><b>H2O</b><p>Вертикальное видео, детали в движении и отдельная страница проекта.</p><i>Открыть пример →</i></a>
+<a class="case" href="../voskhod/"><img src="../showreel/img/kv-1.jpg" alt="Гостиная из галереи объекта" loading="lazy"><b>«Окна на восход»</b><p>Видеотур и фотогалерея на одной странице.</p><i>Открыть пример →</i></a></div>
+
+<div class="gh"><span class="n">04</span><h2>Портфолио и оборудование</h2></div>
+<div class="links">
+<a class="kitlink" href="../showreel/"><div><b>Видео-шоурил</b><br><span>Реклама, Reels и коммерческие проекты</span></div><i>Смотреть →</i></a>
+<a class="kitlink" href="https://da-spb.art/"><div><b>Фото-портфолио</b><br><span>Галереи обработанных фотографий</span></div><i>Открыть →</i></a>
+<a class="kitlink" href="../gear/"><div><b>Оборудование</b><br><span>Sony α7 V, оптика, стабилизатор и свет</span></div><i>Посмотреть →</i></a>
+<a class="kitlink" href="../voskhod/"><div><b>Пример фотогалереи</b><br><span>Интерьеры и детали в клиентской подборке</span></div><i>Посмотреть →</i></a>
+</div>
+<div class="call"><div><b>Обсудим дату и меню?</b><p>Пришлите дату съёмки и 2–3 блюда, которые хотите показать. Предложу план на два часа.</p></div><a href="https://t.me/T1nEx">Написать в Telegram →</a></div>
+<footer class="foot"><b>Дмитрий Бровкин</b><span>Видеограф · Санкт-Петербург</span><div class="social"><a href="https://www.instagram.com/da.snimu/">Instagram</a><a href="https://vk.ru/t1nex">ВКонтакте</a><a href="https://t.me/T1nEx">Telegram</a></div></footer>
+</main><script>
+(()=>{const v=document.querySelector('#kitchen-video'),b=document.querySelector('#motion'),r=matchMedia('(prefers-reduced-motion: reduce)');const sync=()=>{b.textContent=v.paused?'▶':'Ⅱ';b.setAttribute('aria-label',v.paused?'Воспроизвести анимацию':'Поставить анимацию на паузу')};v.addEventListener('play',sync);v.addEventListener('pause',sync);b.onclick=()=>v.paused?v.play().catch(sync):v.pause();if(!r.matches)v.play().catch(sync)})();
+</script></body></html>
