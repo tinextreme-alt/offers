@@ -34,7 +34,7 @@ h2{font:700 22px/1.2 var(--display);margin:0}
 .w .lnk{font-size:12.5px;color:var(--muted);text-decoration:none;margin-top:4px}.w .lnk:hover{color:var(--ac)}
 .w.wide{grid-column:1/-1}
 .shorts{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}.shorts>.w{flex:0 0 calc((100% - 54px)/4);min-width:0}
-.yt.v{aspect-ratio:9/16}.yt.v::after{width:52px;height:52px;margin:-26px 0 0 -26px;background-size:24px}
+.yt.v{aspect-ratio:9/16}.yt.v::after{width:52px;height:52px;margin:-26px 0 0 -26px;background-size:24px}.yt.file-player{display:grid;place-items:center}.yt.file-player video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}.yt.file-player:focus-visible{outline:2px solid var(--ac);outline-offset:-3px}
 .w.s b{font-size:14.5px}.w.s p{font-size:13px}
 .w .ex{padding:0 18px 18px;display:flex;flex-direction:column;gap:12px}
 .intro{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:center;border-top:1px solid var(--line);padding-top:16px}
@@ -170,7 +170,7 @@ h2{font:700 22px/1.2 var(--display);margin:0}
     <p class="re-note">Интерьеры на фотографиях сняты на объекте; дневной вид за окнами смоделирован. Рендеры показывают один из вариантов подачи и не заменяют фотографии объекта.</p>
   </section>
 
-  <div class="gh"><h2>Как я показываю работу клиентам</h2></div>
+  <div class="gh" id="client-cases"><h2>Как я показываю работу клиентам</h2></div>
   <p class="gl">Готовые и черновые версии отдаю отдельной страницей: всё в одном месте, удобно смотреть с телефона, давать правки и скачивать файлы.</p>
   <div class="cases">
     <a class="case" href="https://tinextreme-alt.github.io/offers/h2o/" target="_blank" rel="noopener"><div class="thumbs"><img src="img/h2o-1.jpg" alt="Мойка BMW в боксе H2O" loading="lazy"><img src="img/h2o-2.jpg" alt="Лаунж автомойки H2O" loading="lazy"><img src="img/h2o-3.jpg" alt="Чистая Audi Q7 выезжает из бокса" loading="lazy"></div><span class="tag">Лендинг для автомойки</span><b>Автомойка H2O: лендинг и рилсы</b><p>Страница мойки в её фирменном стиле: мойка по фазам, комплексы, лаунж, карта. Рядом рилсы со съёмки с плеером, исходниками и полем для правок.</p><i>Открыть →</i></a>
@@ -178,6 +178,7 @@ h2{font:700 22px/1.2 var(--display);margin:0}
     <a class="case" href="https://tinextreme-alt.github.io/offers/dr-shapovalov/" target="_blank" rel="noopener"><div class="thumbs"><img src="img/sh-face.jpg" alt="Хирург перед операцией" loading="lazy"><img src="img/sh-or.jpg" alt="Хирург в операционной" loading="lazy"><img src="img/clinic3.jpg" alt="Врач у стойки клиники" loading="lazy"></div><span class="tag">Страница для врача</span><b>Серия рилсов для пластического хирурга</b><p>Рабочие версии рилсов, обложки, кадры со съёмки, правки и исходники для скачивания.</p><i>Открыть →</i></a>
     <a class="case" href="https://tinextreme-alt.github.io/offers/roma-veronika/" target="_blank" rel="noopener"><div class="thumbs"><img src="img/mom-01.jpg" alt="Рома и Вероника" loading="lazy"><img src="img/mom-03.jpg" alt="Рома и Вероника" loading="lazy"><img src="img/mom-04.jpg" alt="Рома и Вероника" loading="lazy"></div><span class="tag">Страница для семьи</span><b>Интервью детей ко Дню матери</b><p>В детском стиле: шуточные «правила просмотра» мелом на доске, видео в телевизоре, фото полароидами и кнопка скачать фильм.</p><i>Открыть →</i></a>
     <a class="case" href="https://tinextreme-alt.github.io/offers/avito-reel/" target="_blank" rel="noopener"><div class="thumbs"><img src="img/av-2.jpg" alt="Кадр рилса для Авито" loading="lazy"><img src="img/av-5.jpg" alt="Кадр рилса для Авито" loading="lazy"><img src="img/av-8.jpg" alt="Кадр рилса для Авито" loading="lazy"></div><span class="tag">Черновой монтаж</span><b>Рилс для Авито: версии на выбор</b><p>Черновой монтаж и варианты ролика рядом, раскадровка и файлы для скачивания.</p><i>Открыть →</i></a>
+    <a class="case" id="tango-case" href="../udacha-dance/" target="_blank" rel="noopener"><div class="thumbs"><img src="../udacha-dance/img/roxanne.webp" alt="Сольное выступление El Tango de Roxanne" loading="lazy"><img src="../udacha-dance/img/decision.webp" alt="Сольная танцевальная визитка" loading="lazy"><img src="../udacha-dance/img/fashion-08.webp" alt="Фэшн-портрет участницы танцевального вечера" loading="lazy"></div><span class="tag">Интерактивная фото- и видеогалерея</span><b>Вечер танго · Удача</b><p>Фотосъёмка и серия танцевальных рилсов. Вертикальный плеер со свайпами и звуком, обложки, фотогалерея и доступ к файлам проекта.</p><i>Открыть проект →</i></a>
   </div>
 
   <div class="gh"><h2>Что входит в работу</h2></div>
@@ -233,6 +234,7 @@ const WORKS = [
 ];
 // вертикальные: Shorts / Reels
 const SHORTS = [
+  {"anchor":"tango-reel","file":"https://static.wfolio.ru/file/AqiFFw_TXMM4LDwoI2TPSWow2jdXpahU/U4MKEAi7kX1jn5f8l5bWvhKIuGE9NkUM/rq0xswZZaBMTuumZ8V1rIXeDkWeSeKoC/yVTUxz5ZIiuF4JdklDguLzUwq7GK9xcG/v84APiGWb1bp7SPrQo9N2bu_jnFgn52N/9Qb3UQ92XLF6e1ckMx_CaA-SqOxinYJk/XUazwF_ClEIeFIbm7L9T8w.mov","poster":"../udacha-dance/img/roxanne.webp","tag":"Танцы · Reels","title":"El Tango de Roxanne","about":"Сольное танго: сценические огни, плавные замедления, динамичные переходы и саунд-дизайн в такт музыке.","note":"Съёмка, монтаж, цвет и визуальные эффекты.","link":"../udacha-dance/#roxanne"},
   {id:'FssEygJclZ8', poster:'img/sh-novatoria.jpg', tag:'Недвижимость · Reels', title:'5 отличий ЖК «Новатория»', about:'Рилс о жилом комплексе: пять особенностей проекта с анимированной графикой и архитектурными деталями.', note:''},
   {id:'S0XmyfI0s1Y', poster:'img/sh-vak.jpg', tag:'Реклама · Reels', title:'«Секретный ингредиент» — рилс для ПРОФПАКМАШ', about:'Вертикальная версия комедийного ролика о профессиональном вакууматоре: кадр ведёт за тем, кто говорит, графика и субтитры перерисованы под Reels.', note:''},
   {id:'DeftgE3lcsY', poster:'img/sh-or.jpg', tag:'Медицина', title:'Работа в операционной', about:'Шоурил пластического хирурга Сергея Шаповалова: подготовка бригады, работа в оптике, инструменты. Склейки в такт музыке, замедления, в финале QR-код на сайт врача.', note:''},
@@ -274,10 +276,14 @@ if(SHORTS.length){
   document.getElementById('shorts-box').hidden=false;
   const sb=document.getElementById('shorts');
   SHORTS.forEach(w=>{
-    const c=document.createElement('article');c.className='w s';
-    c.append(yt(w.id,w.title,true,w.poster));
+    const c=document.createElement('article');c.className='w s';if(w.anchor)c.id=w.anchor;
+    if(w.file){
+      const p=document.createElement('div');p.className='yt v file-player';p.tabIndex=0;p.setAttribute('role','button');p.setAttribute('aria-label','Воспроизвести '+w.title);
+      const img=document.createElement('img');img.src=w.poster;img.alt=w.title;img.loading='lazy';p.append(img);
+      const play=()=>{if(p.querySelector('video'))return;p.classList.add('on');p.removeAttribute('tabindex');p.removeAttribute('role');const v=document.createElement('video');v.src=w.file;v.poster=w.poster;v.controls=true;v.playsInline=true;v.preload='metadata';v.setAttribute('aria-label',w.title);p.replaceChildren(v);document.querySelectorAll('video').forEach(other=>{if(other!==v)other.pause()});v.play().catch(()=>{});};p.addEventListener('click',play);p.addEventListener('keydown',e=>{if(e.target===p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();play()}});c.append(p);
+    }else c.append(yt(w.id,w.title,true,w.poster));
     const t=document.createElement('div');t.className='tx';
-    t.innerHTML=`<span class="tag">${w.tag}</span><b>${w.title}</b><p>${w.about}</p>${w.note?`<p class="cm">${w.note}</p>`:''}<a class="lnk" href="https://youtube.com/shorts/${w.id}" target="_blank" rel="noopener">Открыть на YouTube ↗</a>`;
+    t.innerHTML=`<span class="tag">${w.tag}</span><b>${w.title}</b><p>${w.about}</p>${w.note?`<p class="cm">${w.note}</p>`:''}<a class="lnk" href="${w.file?w.link:'https://youtube.com/shorts/'+w.id}" target="_blank" rel="noopener">${w.file?'Смотреть весь проект ↗':'Открыть на YouTube ↗'}</a>`;
     c.append(t);sb.append(c);
   });
 }
