@@ -53,7 +53,7 @@ h2{font:700 clamp(26px,3.6vw,46px)/1.05 var(--disp);margin:0 0 14px;text-transfo
 .player{position:relative;aspect-ratio:16/9;background:#000;cursor:pointer;overflow:hidden}
 .player img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .player:hover img{transform:scale(1.03)}
-.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player iframe,.player video{position:absolute;inset:0;width:100%;height:100%;border:0}.player video{object-fit:contain;background:#000}
 .play{position:absolute;right:22px;bottom:56px;width:76px;height:76px;border-radius:50%;background:var(--ac);display:grid;place-items:center;box-shadow:0 10px 40px rgba(248,131,11,.45);transition:.25s}
 .player:hover .play{transform:scale(1.08)}
 .play svg{width:26px;height:26px;margin-left:4px}
@@ -216,6 +216,7 @@ footer a{border-bottom:1px solid var(--line)}footer a:hover{color:var(--fg)}
 // Видео: id — ID ролика на YouTube (пусто — «видео скоро»); dl — ссылка на файл в высоком качестве (пусто — «скоро»); sm — имя файла в папке SOCIAL (стандартное качество для соцсетей, пусто — кнопки нет).
 const SOCIAL = 'https://disk.yandex.ru/d/VQnxvHhazpOS9A/';
 const VIDEOS = [
+  {n:7, reel:true, id:"", file:"https://vp.wfolio.ru/video_proxies/of4j5aS4cVwPTxC_axvSqjbhl--ySN0x/oYf8-kqtUZ2h5sO8_eefvLp6HTmD95Xk/-o9pwczFQcdYa3bc3r_PYgG9rOH6hgUk/0x9xnvIeKhUQ9OQ4TW-NXPe4xt1zwyd1/7GAIcmPu18obEG-U5WL70D8yHbu23sfk/RwVlvHPzYCP8_Jt6Z8z8QWVlg1anlvL-/rE4qmorviphZvdovhOdWfNxHoFbRaEfM/TDa8f2dDA8c.mp4", watch:"https://da-spb.art/disk/share/Pddr05hdPvp3r", dl:"https://da-spb.art/disk/05-11-2026-novatoriya-4pnflk/video", poster:"img/poster7-brochure.jpg", dur:"0:16", tag:"Декабрь 2026 · рилс", title:"ЖК «Новатория» — Брошюра", text:"Динамичный имиджевый ролик с анимацией обложки и фирменной финальной заставкой."},
   {n:6, reel:true, id:'v0YRiMolKdM', dl:'https://da-spb.art/disk/05-11-2026-novatoriya-4pnflk/video', poster:'img/poster6.jpg', dur:'1:12', tag:'Декабрь 2026 · рилс', title:'5 отличий ЖК «Новатория»', text:'Кирпичный фасад, высокие потолки, увеличенные окна, выбор европланировок и мало квартир на этаже.'},
   {n:5, id:'txotFltkolk', dl:'https://disk.yandex.ru/d/ZrsDCY4yWh5GDA', sm:'https://disk.yandex.ru/i/dalUyV_ttRAh7w', poster:'img/poster5.jpg', dur:'1:37', tag:'Ноябрь 2026 · инженерные системы', title:'Индивидуальный тепловой пункт', text:'Как устроен ИТП: оборудование, трубопроводы и автоматика, которые дают дому тепло и горячую воду. Рассказывает начальник участка Дмитрий Романов.'},
   {n:4, id:'hA3TYY_SYR0', dl:'https://disk.yandex.ru/d/sr-zi7-uNu_Fgg/%D0%A0%D0%BE%D0%BB%D0%B8%D0%BA%201%20%20%D0%9D%D0%BE%D1%8F%D0%B1%D1%80%D1%8C.mov', sm:'Ролик 1 ноябрь Версия для соцсетей.mov', poster:'img/poster4.jpg', dur:'1:39', tag:'Ноябрь 2026 · часть 1 · первая очередь', title:'Ход строительных работ: ноябрь, часть 1', text:'Первая очередь: готовые дома, корпус Б, отделка подъездов и благоустройство двора. Рассказывает начальник участка Дмитрий Романов.'},
@@ -232,14 +233,14 @@ const vids = document.getElementById('vids');
 VIDEOS.forEach((v, i) => {
   const el = document.createElement('article');
   el.className = 'vid rv' + (v.reel ? ' wide reel' : VIDEOS.length % 2 && i === 0 ? ' wide' : '');
-  if (v.reel) el.id = 'reel-5-otlichiy';
-  el.innerHTML = `<div class="player"><img src="${v.poster}" alt="${v.title}" loading="lazy">${v.id
+  if (v.reel) el.id = v.n===7 ? 'reel-brochure' : 'reel-5-otlichiy';
+  el.innerHTML = `<div class="player"><img src="${v.poster}" alt="${v.title}" loading="lazy">${(v.id || v.file)
       ? `<div class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 3l15 9-15 9z"/></svg></div><span class="dur">${v.dur}</span>`
       : `<div class="soon${v.soon ? ' at-top' : ''}">${v.soon ? 'В производстве' : 'Видео скоро'}</div>`}</div>
     <div class="vb"><span class="tag">${v.tag}</span><h3>${v.title}</h3><p>${v.text}</p><div class="acts">${v.soon ? `<span class="dl off">Появится в ближайшее время</span>` : v.reel && !v.dl ? '' : v.dl
-      ? `<a class="dl" href="${v.dl}" target="_blank" rel="noopener" title="Исходный файл для показа и архива">${DL_ICO}${v.n===6?'Смотреть / скачать · Wfolio':'Высокое качество'}</a>`
+      ? `<a class="dl" href="${v.dl}" target="_blank" rel="noopener" title="Исходный файл для показа и архива">${DL_ICO}${v.n===7?'Скачать 4K · Wfolio':v.n===6?'Смотреть / скачать · Wfolio':'Высокое качество'}</a>`
       : `<span class="dl off" title="Ссылка появится, когда файл будет загружен">${DL_ICO}Скачать — скоро</span>`}${v.sm
-      ? `<a class="dl" href="${/^https?:/.test(v.sm) ? v.sm : SOCIAL + encodeURIComponent(v.sm)}" target="_blank" rel="noopener" title="Файл полегче — для публикации в соцсетях">${DL_ICO}Стандарт для соцсетей</a>` : ''}${v.id
+      ? `<a class="dl" href="${/^https?:/.test(v.sm) ? v.sm : SOCIAL + encodeURIComponent(v.sm)}" target="_blank" rel="noopener" title="Файл полегче — для публикации в соцсетях">${DL_ICO}Стандарт для соцсетей</a>` : ''}${v.watch ? `<a class="yt" href="${v.watch}" target="_blank" rel="noopener">Смотреть в Wfolio</a>` : v.id
       ? `<a class="yt" href="https://youtu.be/${v.id}" target="_blank" rel="noopener">${ytIcon}Открыть на YouTube</a>` : ''}</div></div>`;
   const n = v.n || i + 1, key = 'nov-fb-' + n, cm = document.createElement('div'); cm.className = 'cm';
   cm.innerHTML = `<label for="${key}">Комментарий для правок</label><p class="lim">Не более <b>2 правок</b> к ролику</p><textarea id="${key}" rows="3" placeholder="Например: 0:12 — заменить кадр; 0:45 — поправить процент на плашке"></textarea><div class="cm-b"><button type="button" class="cm-tg">${TG_ICO}Telegram</button><a class="cm-wa" target="_blank" rel="noopener">${WA_ICO}WhatsApp</a></div><span class="cm-st" aria-live="polite"></span>`;
@@ -258,7 +259,10 @@ VIDEOS.forEach((v, i) => {
     st.textContent = ok ? 'Текст скопирован — вставьте его в чат, если он не появился сам' : 'Откроется чат — перешлите туда текст комментария';
   });
   if (!v.soon) el.querySelector('.vb').appendChild(cm);
-  if (v.id) el.querySelector('.player').addEventListener('click', function () {
+  if (v.file) el.querySelector('.player').addEventListener('click', function () {
+    this.innerHTML = `<video controls autoplay playsinline preload="metadata" poster="${v.poster}" src="${v.file}" aria-label="${v.title}"></video>`;
+  }, {once: true});
+  else if (v.id) el.querySelector('.player').addEventListener('click', function () {
     this.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${v.title}"></iframe>`;
   }, {once: true});
   vids.appendChild(el);
