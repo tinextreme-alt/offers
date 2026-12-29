@@ -216,6 +216,7 @@ footer a{border-bottom:1px solid var(--line)}footer a:hover{color:var(--fg)}
 // Видео: id — ID ролика на YouTube (пусто — «видео скоро»); dl — ссылка на файл в высоком качестве (пусто — «скоро»); sm — имя файла в папке SOCIAL (стандартное качество для соцсетей, пусто — кнопки нет).
 const SOCIAL = 'https://disk.yandex.ru/d/VQnxvHhazpOS9A/';
 const VIDEOS = [
+  {"n":8,"wide":true,"anchor":"december-2026-1","id":"","file":"https://vp-dg.wfolio.photo/video_proxies/of4j5aS4cVwPTxC_axvSqjbhl--ySN0x/oYf8-kqtUZ2h5sO8_eefvLp6HTmD95Xk/-o9pwczFQcdYa3bc3r_PYpyLOEwQlj6h/_oPv2YCbkN87nXhpM53jSEuBuua3Rx9K/auUz6DHXD8AMEJokJxtVx0IStuc8Ce7a/l-JT9xifm5JUYA5ZUvqBRJ0HQhkTCJtM/HLGhtK4Hefy-4Qh5x2dk0hrNL-zGqsWl/8TKlhNjfkqk.mp4","watch":"https://da-spb.art/disk/share/Pddr05hdKZAGG","dl":"https://fs-sl-dg.wfolio.photo/file/AqiFFw_TXMM4LDwoI2TPSWow2jdXpahU/U4MKEAi7kX1jn5f8l5bWvhKIuGE9NkUM/t7l_dlBxgpQ-qtH18rZ8VBVKJcUocoSp/U45Zua_nGoLnZQEHcPgp0cm9wPViyBHX/Q_znDawWTbpHK94RRzpxbMhzxCyeyLDC/Rl1WrLYoTCze22lkxjv-XjqKJRCntuUu/dyk8DWXyNP3BjSKCSRqAFzO32kUDEPZf/t2vIMLvOboi-WV9fRLtS-vgBLXgNZrzh/uuVnu2ZL7Jiu4U4SeG0Vm7GsRO9Tjwcv/nneobAcPZVY.mov","poster":"img/poster8-december-1.jpg","dur":"0:58","tag":"Декабрь 2026 · часть 1 · первая очередь","title":"Ход строительных работ: декабрь, часть 1","text":"Основные работы в корпусах А и Б завершены. Благоустройство и придомовое освещение — 99%, МАФ — 100%. 15 декабря получено разрешение на ввод в эксплуатацию. Рассказывает начальник участка Дмитрий Романов."},
   {n:7, reel:true, id:"", file:"https://vp.wfolio.ru/video_proxies/of4j5aS4cVwPTxC_axvSqjbhl--ySN0x/oYf8-kqtUZ2h5sO8_eefvLp6HTmD95Xk/-o9pwczFQcdYa3bc3r_PYgG9rOH6hgUk/0x9xnvIeKhUQ9OQ4TW-NXPe4xt1zwyd1/7GAIcmPu18obEG-U5WL70D8yHbu23sfk/RwVlvHPzYCP8_Jt6Z8z8QWVlg1anlvL-/rE4qmorviphZvdovhOdWfNxHoFbRaEfM/TDa8f2dDA8c.mp4", watch:"https://da-spb.art/disk/share/Pddr05hdPvp3r", dl:"https://da-spb.art/disk/05-11-2026-novatoriya-4pnflk/video", poster:"img/poster7-brochure.jpg", dur:"0:16", tag:"Декабрь 2026 · рилс", title:"ЖК «Новатория» — Брошюра", text:"Динамичный имиджевый ролик с анимацией обложки и фирменной финальной заставкой."},
   {n:6, reel:true, id:'v0YRiMolKdM', dl:'https://da-spb.art/disk/05-11-2026-novatoriya-4pnflk/video', poster:'img/poster6.jpg', dur:'1:12', tag:'Декабрь 2026 · рилс', title:'5 отличий ЖК «Новатория»', text:'Кирпичный фасад, высокие потолки, увеличенные окна, выбор европланировок и мало квартир на этаже.'},
   {n:5, id:'txotFltkolk', dl:'https://disk.yandex.ru/d/ZrsDCY4yWh5GDA', sm:'https://disk.yandex.ru/i/dalUyV_ttRAh7w', poster:'img/poster5.jpg', dur:'1:37', tag:'Ноябрь 2026 · инженерные системы', title:'Индивидуальный тепловой пункт', text:'Как устроен ИТП: оборудование, трубопроводы и автоматика, которые дают дому тепло и горячую воду. Рассказывает начальник участка Дмитрий Романов.'},
@@ -232,13 +233,14 @@ const ytIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentCol
 const vids = document.getElementById('vids');
 VIDEOS.forEach((v, i) => {
   const el = document.createElement('article');
-  el.className = 'vid rv' + (v.reel ? ' wide reel' : VIDEOS.length % 2 && i === 0 ? ' wide' : '');
-  if (v.reel) el.id = v.n===7 ? 'reel-brochure' : 'reel-5-otlichiy';
+  el.className = 'vid rv' + (v.reel ? ' wide reel' : v.wide || (VIDEOS.length % 2 && i === 0) ? ' wide' : '');
+  if (v.anchor) el.id = v.anchor;
+  else if (v.reel) el.id = v.n===7 ? 'reel-brochure' : 'reel-5-otlichiy';
   el.innerHTML = `<div class="player"><img src="${v.poster}" alt="${v.title}" loading="lazy">${(v.id || v.file)
       ? `<div class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 3l15 9-15 9z"/></svg></div><span class="dur">${v.dur}</span>`
       : `<div class="soon${v.soon ? ' at-top' : ''}">${v.soon ? 'В производстве' : 'Видео скоро'}</div>`}</div>
     <div class="vb"><span class="tag">${v.tag}</span><h3>${v.title}</h3><p>${v.text}</p><div class="acts">${v.soon ? `<span class="dl off">Появится в ближайшее время</span>` : v.reel && !v.dl ? '' : v.dl
-      ? `<a class="dl" href="${v.dl}" target="_blank" rel="noopener" title="Исходный файл для показа и архива">${DL_ICO}${v.n===7?'Скачать 4K · Wfolio':v.n===6?'Смотреть / скачать · Wfolio':'Высокое качество'}</a>`
+      ? `<a class="dl" href="${v.dl}" target="_blank" rel="noopener" title="Исходный файл для показа и архива">${DL_ICO}${(v.n===7||v.n===8)?'Скачать 4K · Wfolio':v.n===6?'Смотреть / скачать · Wfolio':'Высокое качество'}</a>`
       : `<span class="dl off" title="Ссылка появится, когда файл будет загружен">${DL_ICO}Скачать — скоро</span>`}${v.sm
       ? `<a class="dl" href="${/^https?:/.test(v.sm) ? v.sm : SOCIAL + encodeURIComponent(v.sm)}" target="_blank" rel="noopener" title="Файл полегче — для публикации в соцсетях">${DL_ICO}Стандарт для соцсетей</a>` : ''}${v.watch ? `<a class="yt" href="${v.watch}" target="_blank" rel="noopener">Смотреть в Wfolio</a>` : v.id
       ? `<a class="yt" href="https://youtu.be/${v.id}" target="_blank" rel="noopener">${ytIcon}Открыть на YouTube</a>` : ''}</div></div>`;
