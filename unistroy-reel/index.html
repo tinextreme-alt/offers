@@ -23,22 +23,17 @@ svg{position:absolute;width:24%;top:4%;right:-10%;color:var(--lime);pointer-even
 footer{border-top:1px solid #ffffff30;padding:24px 0 32px;gap:20px;flex-wrap:wrap;font-size:15px}
 footer span{color:#c6d1ca}nav{gap:22px;flex-wrap:wrap}nav a{padding:8px 0;border-bottom:1px solid #ffffff50}
 @media(max-width:740px){header{font-size:12px;padding:18px 0}.brand{font-size:18px}main{flex-direction:column;padding:32px 0;gap:24px}section{width:100%}h1{font-size:10.4vw;margin:14px 0}p{font-size:17px}small{font-size:11px}figure{width:min(88%,350px)}footer{font-size:14px;gap:10px}nav{gap:8px 16px}}
-</style></head>
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 14px}.actions>*{border:1px solid #ffffff55;padding:14px 19px;font:600 15px Arial;border-radius:28px;cursor:pointer}button{background:var(--lime);color:#192924}.hint{font:14px/1.5 Arial;color:#c5d3cf}figure svg{pointer-events:none}video{background:#101b17}</style></head>
 <body><div class="wrap"><header><a class="brand" href="https://unistroy.ru/spb/objects/lisino"><i></i>Унистрой</a><span>Санкт-Петербург</span></header>
 <main><section><small>Город-парк «Лисино»</small>
 <h1>Квартира<br><em>в подарок</em></h1>
-<p>Она выиграла квартиру в&nbsp;розыгрыше «Унистроя». А&nbsp;теперь у&nbsp;неё в&nbsp;руках ключи от&nbsp;нового дома.</p></section>
-<figure><img src="cover.jpg" alt="Победительница показывает ключи во дворе «Лисино»"><figcaption>Скоро премьера</figcaption>
-<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0 Q54 45 100 50 Q54 54 50 100 Q46 54 0 50 Q46 46 50 0"/></svg></figure></main>
+<p>Она выиграла квартиру в&nbsp;розыгрыше «Унистроя». А&nbsp;теперь у&nbsp;неё в&nbsp;руках ключи от&nbsp;нового дома.</p><div class="actions"><button>▶ Смотреть</button><a class="download" href="https://da-spb.art/disk/lisino-kvartira-v-podarok-b7mb8x" target="_blank" rel="noopener">Скачать оригинал ↗</a></div><div class="hint">В галерее Wfolio нажмите «Скачать файлы».<br>4K · MOV · 251 МБ · 1:23</div></section>
+<figure><video src="https://vp-dg.wfolio.photo/video_proxies/of4j5aS4cVwPTxC_axvSqjbhl--ySN0x/oYf8-kqtUZ2h5sO8_eefvLp6HTmD95Xk/5n0CmTOiASNKJEesQRIdbGCFyFiRTau6/ByfUv4UhGtIaRM6OofBGc4YrS2pcxoCu/OdUDEXTG4UOeyST4c0qgy91mKlDrtpU3/1_v-Pzuu2jRrCPbAnR8TQsL4by08pf_w/aGfRZBaLN3fRNVpba7kZiPLWR75NThR1/H2fJJ5TMPzc.mp4" aria-label="Квартира в подарок" controls playsinline preload="metadata" poster="cover.jpg"></video><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0 Q54 45 100 50 Q54 54 50 100 Q46 54 0 50 Q46 46 50 0"/></svg></figure></main>
 <footer><span>Снимал <a href="../showreel/"><strong>Дмитрий Бровкин</strong></a>, видеограф</span>
 <nav><a href="https://t.me/T1nEx">Telegram</a><a href="https://wa.me/79817779911">WhatsApp</a><a href="tel:+79817779911">+7 981 777-99-11</a></nav></footer></div>
 <script>
-const reel = 'reel.mp4';
-fetch(reel,{method:'HEAD',cache:'no-store'}).then(r=>{
- if(!r.ok||!r.headers.get('content-type')?.startsWith('video/'))return;
- const video=document.createElement('video');
- video.controls=video.playsInline=true;
- video.poster='cover.jpg';video.preload='metadata';video.src=reel;
- video.onloadedmetadata=()=>document.querySelector('figure').replaceChildren(video);
-}).catch(()=>{});
+const v=document.querySelector('video'), play=document.querySelector('button');
+play.onclick=()=>{v.scrollIntoView({block:'center'});v.play().catch(()=>location.href=document.querySelector('.download').href)};
+v.onplay=()=>play.textContent='Смотреть с начала';
+play.addEventListener('click',()=>{if(v.currentTime>0)v.currentTime=0});
 </script></body></html>
